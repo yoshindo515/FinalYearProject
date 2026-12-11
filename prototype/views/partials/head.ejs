@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><%= typeof title !== 'undefined' ? title + ' · ' : '' %>FootRival</title><link rel="stylesheet" href="/style.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="in"><a class="brand" href="/"><span>⚽ Foot<b>Rival</b></span></a><span class="proto">Prototype</span>
+<% if (user) { %><div class="topnav"><div class="who"><span class="avatar" aria-hidden="true"><%= user.name.charAt(0).toUpperCase() %></span><div><%= user.name %><small><%= ROLES[user.role] %></small></div></div>
+<form method="post" action="/logout"><button class="ghost">Log out</button></form></div><% } %></div></header>
+<main id="main"<%- typeof bare !== 'undefined' && bare ? ' style="max-width:none;padding:20px 16px 0"' : '' %>>
+<% if (flash) { %><div class="alert <%= flash.type %>" role="status"><%= flash.msg %></div><% } %>
