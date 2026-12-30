@@ -31,7 +31,7 @@ cd backend
 npm install
 npm run seed     # demo accounts, password: password1
 npm start        # http://localhost:3001
-npm test         # automated check
+npm test         
 ```
 Demo logins (password `password1`): log in with username (`dini`, `alifutsal`, `hafizref`, `aimanlens`), email (`player@`, `owner@`, `referee@`, `cameraman@` `footrival.test`) or mobile number (`0123456789`).
 
