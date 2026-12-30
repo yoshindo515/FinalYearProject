@@ -23,7 +23,7 @@
   <% out.results.forEach(({ listing, slots, provider }) => { %>
     <article class="card listing">
       <h2><%= (TYPES[listing.type] || ['', ''])[1] %> <%= listing.title %></h2>
-      <p class="muted">📍 <%= listing.location %><% if (provider) { %> · <%= provider.name %><% } %></p>
+      <p class="muted">📍 <%= listing.location %><% if (provider) { %> ·<%= provider.username || provider.name %><% } %></p>
       <ul><% slots.forEach(s => { %><li><%= fmtDate(s.date) %>, <%= s.start %> – <%= s.end %> · <%= rm(s.price) %></li><% }) %></ul>
     </article>
   <% }) %>
