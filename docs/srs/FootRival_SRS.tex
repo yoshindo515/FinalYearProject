@@ -1,0 +1,1024 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[left=1.5in,right=1in,top=1in,bottom=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage[table]{xcolor}
+\usepackage{colortbl}
+\usepackage[hidelinks]{hyperref}
+
+
+
+\usepackage{tocloft}
+
+\onehalfspacing
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{8pt plus 1pt minus 1pt}
+\captionsetup{font=normalsize,labelsep=colon}
+\setlist{itemsep=2pt}
+
+% Chapter style: "CHAPTER 1" / "INTRODUCTION"
+\titleformat{\chapter}[display]{\normalfont\Large\bfseries\centering}{\MakeUppercase{\chaptername}\ \thechapter}{10pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\renewcommand{\bibname}{REFERENCES}
+\renewcommand{\contentsname}{TABLE OF CONTENTS}
+\renewcommand{\cfttoctitlefont}{\hfill\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill\null}
+\newcommand{\fig}[4]{\begin{figure}[H]\centering
+\includegraphics[width=#2\textwidth]{#1}\caption{#3}\label{#4}\end{figure}}
+
+\begin{document}
+
+%================ COVER ================
+\begin{titlepage}
+\centering
+\includegraphics[width=0.45\textwidth]{media/umt_logo.png}\\[1.2cm]
+{\large\scshape Software Requirements Specification\par}
+\vspace{0.8cm}
+\rule{\textwidth}{0.6pt}\\[0.4cm]
+{\Huge\bfseries FootRival\par}
+\vspace{0.3cm}
+{\large\bfseries By: Muhammad Dini bin Mohamad Yusabri\par}
+{\large\bfseries Matric No. S75909\par}
+{\large\bfseries Supervised by: Ts. Dr. Ashanira Mat Deris\par}
+\vspace{0.3cm}
+\rule{\textwidth}{0.6pt}\\[0.6cm]
+{\normalsize CSF4984 FINAL YEAR PROJECT I\par}
+\vfill
+{\small FACULTY OF COMPUTER SCIENCE AND MATHEMATICS\\
+UNIVERSITI MALAYSIA TERENGGANU\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\chapter{Introduction}
+
+\section{Purpose and Intended Audience}
+
+This Software Requirements Specification (SRS) specifies the requirements of FootRival, a web-based football match booking system. It is part of the Final Year Project (CSF4984) of Muhammad Dini bin Mohamad Yusabri at the Faculty of Computer Science and Mathematics, Universiti Malaysia Terengganu. This is version 1.0 (draft), dated 18 November 2026. It is the output of Phase 1 (Requirement Analysis) of the Waterfall model used in the project, and the Software Project Management Plan (SPMP) is its starting point.
+
+The SRS gives all readers one agreed statement of what FootRival must do. It states the behaviour and the qualities that are required and leaves out programming and hardware choices, which belong to the Software Design Description (SDD). The intended readers are:
+
+\begin{itemize}[leftmargin=*]
+
+\item \textbf{The student and developer, }who use it to design, build and test the system.
+
+\item \textbf{The supervisor and evaluator, }who use it to check that the requirements are complete, clear and consistent with the SPMP.
+
+\item \textbf{The stakeholders, }namely players, field owners, referees and cameramen, who can use it to confirm that the system fits the way they work.
+
+\item \textbf{Testers, }who use the requirement identifiers and the verification notes to write test cases.
+
+\end{itemize}
+
+\section{Scope and System Context}
+
+Football is played every week by many people in Malaysia, but arranging a match is still done by hand. Players search social media and WhatsApp groups for a field, a referee, a cameraman and an opponent team, and contact each of them by phone or chat. The booking is often recorded only in a notebook or in a chat history. This leads to double booking, missed information, last-minute cancellations and a long search for an opponent (SPMP, Sections 1.1 and 1.2).
+
+FootRival is intended to solve these problems by bringing the steps of arranging a match into one web platform. The objectives in the SPMP are: (1) to study the requirements of FootRival; (2) to design FootRival with the Model View Controller architecture and UML diagrams; and (3) to develop FootRival with the Waterfall methodology. The users of the system are the players, field owners, referees and cameramen (Section 1.3).
+
+\noindent \textbf{System boundary. FootRival is a web application used through a browser on a computer or a mobile phone. Everything that runs inside the application is part of the system: accounts, service listings, booking, payment records, notifications, opponent matching and reviews. Users, their devices and the external services below are outside the boundary.}
+
+\noindent \textbf{Included capabilities:}
+
+\begin{itemize}[leftmargin=*]
+
+\item Registration, login and account management for all roles.
+
+\item Searching for fields, referees and cameramen, and booking them with prevention of double booking.
+
+\item Approval or rejection of booking requests by field owners, referees and cameramen.
+
+\item Online payment, commission records and notifications.
+
+\item Team creation, match requests and opponent matching by location, time and skill level.
+
+\item Rating and review of services after a match, and viewing of ratings by field owners, referees and cameramen.
+
+\end{itemize}
+
+\noindent \textbf{Excluded capabilities:}
+
+\begin{itemize}[leftmargin=*]
+
+\item Management of leagues or tournaments, and live match scoring.
+
+\item Editing or storing the match videos recorded by cameramen.
+
+\item A native mobile application; the system is used through a web browser.
+
+\item Use outside Malaysia. The first target area is Terengganu, and the language is English.
+
+\item Community chat, sports profile, payment history and earnings view, dispute handling, reports and any administrator function are not included in this version.
+
+\end{itemize}
+
+\noindent \textbf{External systems. }The online payment gateway processes payments and returns the result; the Business Model Canvas names FPX, Grab Pay and Touch ’n Go eWallet as possible partners, and the provider will be chosen in the design phase. A web hosting service runs the application and the database but has no functional interface to the users.
+
+\noindent \textbf{Expected benefits. Fewer double bookings, one place for all match details, less time to find referees, cameramen and opponents, and a record of bookings and payments for players and field owners. The scope is organised into five use cases: Manage Account, Manage Booking and Service (which includes Make Payment and Notify and is extended by Find an Opponent Team), Make Payment and Notify, Find an Opponent Team, and Rate and Review Service.}
+
+\section{User Classes and Characteristics}
+
+Table 1.1 lists the user classes. An actor is a role that interacts with the system; a stakeholder is anyone with an interest in the outcome and may never use the system. In FootRival all user classes are actors. The supervisor and evaluator and the developer are stakeholders only.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1528\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3165\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2510\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2698\textwidth-2\tabcolsep\relax}|}
+\caption{User classes and characteristics}\\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{User class} & \cellcolor[HTML]{E7E6E6}\textbf{Responsibilities} & \cellcolor[HTML]{E7E6E6}\textbf{Access needs} & \cellcolor[HTML]{E7E6E6}\textbf{Skills and environment} \\ \hline
+\endfirsthead
+\hline
+\cellcolor[HTML]{E7E6E6}\textbf{User class} & \cellcolor[HTML]{E7E6E6}\textbf{Responsibilities} & \cellcolor[HTML]{E7E6E6}\textbf{Access needs} & \cellcolor[HTML]{E7E6E6}\textbf{Skills and environment} \\ \hline
+\endhead
+Player & Creates an account; searches and books fields, referees and cameramen; pays online; creates or joins a team and finds an opponent team; rates and reviews services. & Own account, bookings, payments, team, match requests and reviews. & Casual or regular football or futsal player; basic phone or computer skills; mostly a mobile browser. \\ \hline
+Field Owner & Manages the field service listing, availability and prices; accepts or rejects booking requests; views own ratings. & Own listings, requests for own fields and own ratings. & Independent owner or small operator; basic web skills. \\ \hline
+Referee & Manages a referee service, availability and price; responds to requests; views own ratings. & Own listing, requests and ratings. & Freelance referee; mostly a mobile browser. \\ \hline
+Cameraman & Manages a recording service, availability and price; responds to requests; views own ratings. & Own listing, requests and ratings. & Freelance cameraman; mostly a mobile browser. \\ \hline
+Payment Gateway & External system that processes online payments and returns the result. & The payment request interface only. & Third-party service. \\ \hline
+\end{longtable}
+}
+
+\section{Definitions, Acronyms and Abbreviations}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2292\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.7608\textwidth-2\tabcolsep\relax}|}
+\caption{Definitions, acronyms and abbreviations}\\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Term} & \cellcolor[HTML]{E7E6E6}\textbf{Meaning} \\ \hline
+\endfirsthead
+\hline
+\cellcolor[HTML]{E7E6E6}\textbf{Term} & \cellcolor[HTML]{E7E6E6}\textbf{Meaning} \\ \hline
+\endhead
+SRS & Software Requirements Specification. \\ \hline
+SPMP & Software Project Management Plan, the planning document of the project. \\ \hline
+SDD & Software Design Description, written after this SRS. \\ \hline
+UC & Use case: an actor’s goal and the interaction needed to achieve it. \\ \hline
+FR & Functional requirement: a specific, verifiable system behaviour. \\ \hline
+NFR & Non-functional requirement: a measurable quality requirement or constraint. \\ \hline
+RTM & Requirements Traceability Matrix. \\ \hline
+UML & Unified Modeling Language. \\ \hline
+CRUD & Create, Read, Update, Delete: the basic operations on stored data. \\ \hline
+MoSCoW & Method for ranking requirements as Must, Should or Could. \\ \hline
+Booking & A request by a player for a field time slot, optionally with a referee and a cameraman. \\ \hline
+Time slot & A period of a field that can be booked, for example 8 pm to 9 pm on a date. \\ \hline
+Double booking & The same time slot being booked by more than one person. \\ \hline
+Provider & A field owner, referee or cameraman who offers a service through the system. \\ \hline
+Team & A group of players, created by a player, that can post or accept a match request. \\ \hline
+Match request & A post by a team looking for an opponent team at a date, time, location and skill level. \\ \hline
+Sub use case & A use case that is used by another use case: \mbox{UC-03} is included in \mbox{UC-02} and \mbox{UC-04} extends \mbox{UC-02}. \\ \hline
+Skill level & Beginner, intermediate or advanced, used for opponent matching. \\ \hline
+Commission & The percentage of each successful booking that FootRival keeps as revenue. \\ \hline
+Payment gateway & External online payment service. \\ \hline
+Booking status & Pending (submitted), Approved (accepted by all providers), Confirmed (paid), Rejected, Cancelled, Expired or Completed (Confirmed and finished). \\ \hline
+Match request status & Open (waiting for an opponent) or Matched (accepted by another team). \\ \hline
+Account status & Active (the user can log in) or not Active (the user cannot log in). \\ \hline
+Time slot status & Free, or held by a booking that is Pending, Approved or Confirmed. \\ \hline
+\end{longtable}
+}
+
+\section{Assumptions, Dependencies and Constraints}
+
+Table 1.3 lists the assumptions, dependencies and constraints. None of the assumptions has been validated yet, so they are not approved requirements.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0939\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.4008\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1408\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3544\textwidth-2\tabcolsep\relax}|}
+\caption{Assumptions, dependencies and constraints}\\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{ID} & \cellcolor[HTML]{E7E6E6}\textbf{Statement} & \cellcolor[HTML]{E7E6E6}\textbf{Type} & \cellcolor[HTML]{E7E6E6}\textbf{Consequence if it fails} \\ \hline
+\endfirsthead
+\hline
+\cellcolor[HTML]{E7E6E6}\textbf{ID} & \cellcolor[HTML]{E7E6E6}\textbf{Statement} & \cellcolor[HTML]{E7E6E6}\textbf{Type} & \cellcolor[HTML]{E7E6E6}\textbf{Consequence if it fails} \\ \hline
+\endhead
+\mbox{A-01} & Players and providers have a phone or computer with internet access and a current web browser. & Assumption & They cannot use FootRival. Offline use is out of scope. \\ \hline
+\mbox{A-02} & An online payment gateway, or its test service, can be connected within the project time. & Dependency & \mbox{FR-PAY-01} would be shown with a simulated gateway. This must be agreed with the supervisor. \\ \hline
+\mbox{A-03} & Field owners, referees and cameramen are willing to list their availability and accept a small commission (Business Model Canvas). & Assumption & Few listings; the business model must change. To be checked with stakeholders. \\ \hline
+\mbox{A-04} & The requirements stay stable after this phase because the project follows the Waterfall model. & Assumption & A change needs an update of the SRS, SDD and RTM and the supervisor’s agreement. \\ \hline
+\mbox{A-05} & One student develops the system within the FYP schedule (SPMP milestones). & Constraint & Requirements with priority Should may be reduced. \\ \hline
+\mbox{A-06} & Implementation uses the tools in Section 3.2 of the SPMP (Java, JSP and Servlets, MySQL, Apache Tomcat). & Constraint & The SDD must justify any other tool. \\ \hline
+\mbox{A-07} & The system is in English and targets Malaysia, starting from Terengganu. & Constraint & Other languages or regions need new requirements. \\ \hline
+\end{longtable}
+}
+
+\section{Related Documents}
+
+The approved proposal, the SPMP, the SDD and the separate RTM are identified below. The SRS defines the requirements and their identifiers. The RTM reuses these identifiers to follow design, implementation, test cases and evidence as the project develops.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3274\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3274\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3352\textwidth-2\tabcolsep\relax}|}
+\caption{Related documents}\\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Document} & \cellcolor[HTML]{E7E6E6}\textbf{Version and status} & \cellcolor[HTML]{E7E6E6}\textbf{Location} \\ \hline
+\endfirsthead
+\hline
+\cellcolor[HTML]{E7E6E6}\textbf{Document} & \cellcolor[HTML]{E7E6E6}\textbf{Version and status} & \cellcolor[HTML]{E7E6E6}\textbf{Location} \\ \hline
+\endhead
+FootRival SPMP, including the Business Model Canvas & \textcolor{red}{[version and date]} & \textcolor{red}{[file or repository link]} \\ \hline
+Approved project proposal & \textcolor{red}{[title and version]} & \textcolor{red}{[location]} \\ \hline
+Software Design Description (SDD) & To be written in the design phase & — \\ \hline
+Requirements Traceability Matrix (RTM) & Separate, versioned artefact, built from the requirement IDs of Section 3.2 & \textcolor{red}{[location]} \\ \hline
+SRS template SRS\_BI\_Template\_02112026 & Structure of this document & Course materials \\ \hline
+\end{longtable}
+}
+
+\section{Document Overview}
+
+Chapter 2 records where the requirements came from and how they were validated. Chapter 3 presents the use cases before the detailed requirements catalogue. Chapter 4 presents the analysis models and explains traceability. Chapter 5 summarises the agreed scope and the outstanding matters. The references and the appendix follow.
+
+\chapter{Requirements Elicitation and Validation}
+
+This chapter records where the requirements of FootRival came from and how they were analysed and checked (Sommerville, 2016). It reports the evidence that existed when this version was written. Text in \textcolor{red}{[red brackets]} marks a place where the author must write what was actually done, with numbers, dates and source IDs, or delete the sentence. No interview, observation or approval is claimed unless it is described here.
+
+\section{Requirement Sources}
+
+\subsection{Stakeholders}
+
+Table 2.1 lists the stakeholder roles, their needs and how their input was obtained. The needs shown come from the project documents (\mbox{SRC-01} and \mbox{SRC-02}, see Table 2.2).
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1637\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3929\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.4335\textwidth-2\tabcolsep\relax}|}
+\caption{Stakeholders and their needs}\\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Stakeholder} & \cellcolor[HTML]{E7E6E6}\textbf{Needs} & \cellcolor[HTML]{E7E6E6}\textbf{How input was obtained} \\ \hline
+\endfirsthead
+\hline
+\cellcolor[HTML]{E7E6E6}\textbf{Stakeholder} & \cellcolor[HTML]{E7E6E6}\textbf{Needs} & \cellcolor[HTML]{E7E6E6}\textbf{How input was obtained} \\ \hline
+\endhead
+Players & Find and book a field, referee and cameraman quickly; avoid double booking; pay online; find an opponent of similar level. & \mbox{SRC-01}, \mbox{SRC-02}. \textcolor{red}{[direct input, for example interviews or a questionnaire, with source IDs; or write none]} \\ \hline
+Field owners & Fill time slots, avoid double booking, control prices and approve requests. & \mbox{SRC-01}, \mbox{SRC-02}. \textcolor{red}{[direct input, with source IDs; or write none]} \\ \hline
+Referees and cameramen & Receive clear requests and choose which jobs to accept; manage availability and price. & \mbox{SRC-01}, \mbox{SRC-02}. \textcolor{red}{[direct input, with source IDs; or write none]} \\ \hline
+Developer (student) & Requirements that can be built in the project time. & Author of this SRS. \\ \hline
+Supervisor and evaluator & Complete, clear and traceable requirements. & \textcolor{red}{[date and form of the supervisor review, see Section 2.4]} \\ \hline
+\end{longtable}
+}
+
+\subsection{Documents}
+
+Table 2.2 is the register of the sources used. Each source has an ID that is used in Table 2.4 and in the requirement catalogue.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1235\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3220\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1610\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1288\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2546\textwidth-2\tabcolsep\relax}|}
+\caption{Source register}\\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{ID} & \cellcolor[HTML]{E7E6E6}\textbf{Source} & \cellcolor[HTML]{E7E6E6}\textbf{Type} & \cellcolor[HTML]{E7E6E6}\textbf{Version or date} & \cellcolor[HTML]{E7E6E6}\textbf{Used for} \\ \hline
+\endfirsthead
+\hline
+\cellcolor[HTML]{E7E6E6}\textbf{ID} & \cellcolor[HTML]{E7E6E6}\textbf{Source} & \cellcolor[HTML]{E7E6E6}\textbf{Type} & \cellcolor[HTML]{E7E6E6}\textbf{Version or date} & \cellcolor[HTML]{E7E6E6}\textbf{Used for} \\ \hline
+\endhead
+\mbox{SRC-01} & FootRival SPMP: problem statement, objectives, scope, modules, methodology (Chapters 1 to 4) & Project document & \textcolor{red}{[version]} & User roles, problems, scope, modules, user functions \\ \hline
+\mbox{SRC-02} & FootRival Business Model Canvas (SPMP, Section 4.3) & Project document & \textcolor{red}{[version]} & Customers, partners, commission, ratings, secure payment \\ \hline
+\mbox{SRC-03} & Opponent: Find Games Nearby, mobile app (SPMP, Section 2.1) & Existing system & \textcolor{red}{[date reviewed]} & Skill-based matching of players \\ \hline
+\mbox{SRC-04} & Playtomic, website and app (SPMP, Section 2.2) & Existing system & \textcolor{red}{[date reviewed]} & Slot booking and online payment \\ \hline
+\mbox{SRC-05} & Meetup, platform (SPMP, Section 2.3) & Existing system & \textcolor{red}{[date reviewed]} & Groups and event pages \\ \hline
+\mbox{SRC-06} & Current manual process (WhatsApp, phone calls, notebooks) as described in SPMP Sections 1.1 and 1.2 & Current process & — & Problems of double booking and scattered information \\ \hline
+\mbox{SRC-07} & \textcolor{red}{[interview, questionnaire or observation record; add one row per record actually obtained, or delete this row]} & — & \textcolor{red}{[date]} & — \\ \hline
+\end{longtable}
+}
+
+\subsection{Existing Systems}
+
+Three existing systems and the current manual process were compared (\mbox{SRC-03} to \mbox{SRC-06}). Table 2.3 summarises what each of them offers, using only what the review in the SPMP reported; where the review did not report a capability, the table says so.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2619\textwidth-2\tabcolsep\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1310\textwidth-2\tabcolsep\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1310\textwidth-2\tabcolsep\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1310\textwidth-2\tabcolsep\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1637\textwidth-2\tabcolsep\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1715\textwidth-2\tabcolsep\relax}|}
+\caption{Comparison of existing systems, the manual process and FootRival}\\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Capability} & \cellcolor[HTML]{E7E6E6}\textbf{Opponent} & \cellcolor[HTML]{E7E6E6}\textbf{Playtomic} & \cellcolor[HTML]{E7E6E6}\textbf{Meetup} & \cellcolor[HTML]{E7E6E6}\textbf{Manual process} & \cellcolor[HTML]{E7E6E6}\textbf{FootRival} \\ \hline
+\endfirsthead
+\hline
+\cellcolor[HTML]{E7E6E6}\textbf{Capability} & \cellcolor[HTML]{E7E6E6}\textbf{Opponent} & \cellcolor[HTML]{E7E6E6}\textbf{Playtomic} & \cellcolor[HTML]{E7E6E6}\textbf{Meetup} & \cellcolor[HTML]{E7E6E6}\textbf{Manual process} & \cellcolor[HTML]{E7E6E6}\textbf{FootRival} \\ \hline
+\endhead
+Field booking & No & Yes & No & Manual & Yes \\ \hline
+Referee and cameraman booking & No & No & No & Manual & Yes \\ \hline
+Online payment & No & Yes & No & Outside the system & Yes \\ \hline
+Opponent matching by skill level & Yes & No & Not reported & Manual & Yes \\ \hline
+\end{longtable}
+}
+
+\textbf{Opponent (\mbox{SRC-03}) helps players find teammates, opponents and games near them and matches players by skill level. It does not support booking fields, referees or cameramen, or payment, so it cannot support the whole process of arranging a match. FootRival adopts the skill-based matching.}
+
+\textbf{Playtomic }(\mbox{SRC-04}) lets players find courts, book slots and pay online, but it focuses on racket sports and does not provide referees, cameramen or opponent matching. FootRival adopts real-time slot booking and online payment for football and futsal.
+
+\textbf{Meetup (\mbox{SRC-05}) helps people organise group events, but it is a general platform without sports booking, payment management or booking of service providers. FootRival adopts the idea of groups for the teams of players.}
+
+\textbf{The manual process }(\mbox{SRC-06}) is flexible and already known, but players must contact many people one by one, details are spread over many chats and there is no central record of availability. None of the systems above combines field booking, referee and cameraman services, payment and opponent matching, and this combination is the main justification for the requirements in Chapter 3.
+
+\section{Elicitation Techniques}
+
+Only techniques that were actually used may remain in this section. For each technique, record the purpose, participants or source, date, procedure and key findings. Document analysis was carried out for this version. The other techniques are marked for the author to complete or delete.
+
+\subsection{Conversational Techniques}
+
+\textcolor{red}{[If you held interviews, workshops or a focus group, write here: purpose; participants by role and number; date and place; the main questions; and the key findings with source IDs (\mbox{SRC-07} and above). Keep detailed questions and records in Appendix A. If you did not, delete this subsection.]}
+
+\subsection{Creativity Techniques}
+
+\textcolor{red}{[If you used brainstorming or scenario exploration, write which ideas were accepted, rejected or deferred and why (for example the skill-based opponent matching or the combined booking of a field, referee and cameraman). If not, delete this subsection.]}
+
+\subsection{Observational Techniques}
+
+\textcolor{red}{[If you observed how matches or bookings are arranged (for example in a WhatsApp group or at a field), describe the tasks and place observed, the recurring problems and what they mean for the requirements. If not, delete this subsection.]}
+
+\subsection{Document Analysis}
+
+The SPMP (\mbox{SRC-01}), the Business Model Canvas (\mbox{SRC-02}) and the reviews of the existing systems (\mbox{SRC-03} to \mbox{SRC-05}) were read to find the user roles, the modules, the business rules and the problems to be solved. Each statement about a user, a problem or a function was recorded with its source ID in Table 2.4. The SPMP gave the five user roles and the main functions, which were organised into five use cases and 23 functional requirements; the Business Model Canvas gave the commission and the rating of users; the reviews of the existing systems showed which features are normal in this kind of system and which are missing. [date of the analysis]
+
+\subsection{Supporting Techniques}
+
+UML models (use case diagram, activity diagrams, domain class diagrams and system sequence diagrams) were prepared to clarify the requirements and to check them against each other (Chapter 4). \textcolor{red}{[Add questionnaires, prototypes or wireframes only if they were really used.]}
+
+\section{Findings and Requirement Derivation}
+
+Table 2.4 links each finding to its source and to the use cases and requirements that result from it. The rows below come from the documents (\mbox{SRC-01} to \mbox{SRC-06}).
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1235\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5109\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3557\textwidth-2\tabcolsep\relax}|}
+\caption{Elicitation findings and resulting requirements}\\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Source ID} & \cellcolor[HTML]{E7E6E6}\textbf{Finding or evidence} & \cellcolor[HTML]{E7E6E6}\textbf{Resulting IDs} \\ \hline
+\endfirsthead
+\hline
+\cellcolor[HTML]{E7E6E6}\textbf{Source ID} & \cellcolor[HTML]{E7E6E6}\textbf{Finding or evidence} & \cellcolor[HTML]{E7E6E6}\textbf{Resulting IDs} \\ \hline
+\endhead
+\mbox{SRC-01}, \mbox{SRC-06} & Players contact field owners one by one and bookings are kept in notebooks or chats, so slots are double booked and details are lost. & \mbox{UC-02}; \mbox{FR-SRCH-01}, \mbox{FR-SRCH-03}, \mbox{FR-BOOK-01}, \mbox{FR-BOOK-02} \\ \hline
+\mbox{SRC-01} & Referees and cameramen are searched for separately from the field, which delays confirmation of a match. & \mbox{UC-02}; \mbox{FR-SRCH-02}, \mbox{FR-BOOK-01} \\ \hline
+\mbox{SRC-01}, \mbox{SRC-06} & Details of one match are spread over many chats and updates are missed. & \mbox{UC-03}; \mbox{FR-NOTI-01} \\ \hline
+\mbox{SRC-01}, \mbox{SRC-03} & Finding an opponent of a similar level through social media is slow and unreliable. & \mbox{UC-04}; \mbox{FR-OPP-01} to \mbox{FR-OPP-05} \\ \hline
+\mbox{SRC-01} & Field owners, referees and cameramen manage their listings, availability and prices, and accept or reject requests. & \mbox{UC-02}, \mbox{UC-02}; \mbox{FR-SVC-01} to \mbox{FR-SVC-03}, \mbox{FR-BOOK-04} \\ \hline
+\mbox{SRC-01}, \mbox{SRC-04} & Players pay online for bookings. & \mbox{UC-03}; \mbox{FR-PAY-01} \\ \hline
+\mbox{SRC-02} & FootRival earns a commission on each booking, and payments must go through a secure payment service. & \mbox{FR-PAY-01}; \mbox{NFR-SEC-04} \\ \hline
+\mbox{SRC-01}, \mbox{SRC-02} & Rating and review after a match build trust between players, referees and field owners, and providers want to see their own ratings. & \mbox{UC-05}; \mbox{FR-REV-01}, \mbox{FR-REV-02} \\ \hline
+\mbox{SRC-01} & There are four user roles with different features, and each user needs an account. & \mbox{UC-01}; \mbox{FR-AUTH-01} to \mbox{FR-AUTH-04} \\ \hline
+\mbox{SRC-01} & The system is used through a web browser, in English, in Malaysia. & \mbox{NFR-COMP-01}, \mbox{NFR-COMP-02}, \mbox{NFR-USE-02} \\ \hline
+\textcolor{red}{[\mbox{SRC-07}]} & \textcolor{red}{[finding from an interview, questionnaire or observation, if obtained]} & \textcolor{red}{[UC, FR or NFR IDs]} \\ \hline
+\end{longtable}
+}
+
+\section{Validation and Prioritisation}
+
+The requirements are ranked with the MoSCoW method. \textbf{Must} means the system cannot be accepted without it, and \textbf{Should} means it is important but can be delayed if time is short. No requirement is ranked Could in this version, and Won’t-have items are listed as excluded capabilities in Section 1.2. The priorities and all thresholds in this SRS were proposed by the author. They have not yet been validated with the stakeholders, and this version is not approved until the review record below is completed.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1419\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1855\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1200\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3056\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2370\textwidth-2\tabcolsep\relax}|}
+\caption{Review record}\\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Date} & \cellcolor[HTML]{E7E6E6}\textbf{Reviewer role} & \cellcolor[HTML]{E7E6E6}\textbf{SRS version} & \cellcolor[HTML]{E7E6E6}\textbf{Decisions} & \cellcolor[HTML]{E7E6E6}\textbf{Unresolved issues} \\ \hline
+\endfirsthead
+\hline
+\cellcolor[HTML]{E7E6E6}\textbf{Date} & \cellcolor[HTML]{E7E6E6}\textbf{Reviewer role} & \cellcolor[HTML]{E7E6E6}\textbf{SRS version} & \cellcolor[HTML]{E7E6E6}\textbf{Decisions} & \cellcolor[HTML]{E7E6E6}\textbf{Unresolved issues} \\ \hline
+\endhead
+\textcolor{red}{[date]} & \textcolor{red}{[for example supervisor]} & 1.0 & \textcolor{red}{[what was agreed or changed]} & \textcolor{red}{[open issues and owners]} \\ \hline
+\end{longtable}
+}
+
+\chapter{System Features and Requirements}
+
+This chapter describes the user goals first, as use cases, and then the detailed functional and non-functional requirements that support them. Requirement statements follow the guidance of ISO/IEC/IEEE 29148 (2018) that a requirement must be necessary, feasible and verifiable.
+
+\section{Use Cases}
+
+\subsection{Actors and Use Case Diagram}
+
+Figure 3.1 shows the system boundary, the actors and the use cases. The actors are the player, the field owner, the referee, the cameraman and the external payment gateway. The field owner, the referee and the cameraman are shown as service providers because they use the same use cases. There are five use cases: Manage Account, Manage Booking and Service, Make Payment and Notify, Find an Opponent Team, and Rate and Review Service. Make Payment and Notify is included in Manage Booking and Service, and Find an Opponent Team extends it as an optional step. The same UC IDs are used in the descriptions, the requirement catalogue and the RTM.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=5.70in]{media/usecase.png}
+\caption{Use case diagram of FootRival}
+\end{figure}
+
+\subsection{Use Case Register and Writing Guide}
+
+Use cases have stable IDs (\mbox{UC-01} to \mbox{UC-05}, one for each of the five modules of the SPMP). Functional requirements use the module form \mbox{FR-AUTH-01} and non-functional requirements use the form \mbox{NFR-PERF-01}. These IDs do not depend on chapter or table numbers and must not be reused if retired. Each use case has a specification table (goal, actor, priority, trigger, preconditions, postconditions and relationships) and a flow table that gives the normal steps, the alternative and exception steps (for example 2a) and the requirement IDs that each step supports. Navigation such as “return to Step 1” is written in the description and not in the mapping column. Table 3.1 is the register of the use cases.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1383\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3127\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2814\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0938\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1638\textwidth-2\tabcolsep\relax}|}
+\caption{Use case register}\\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{UC ID} & \cellcolor[HTML]{E7E6E6}\textbf{Use case} & \cellcolor[HTML]{E7E6E6}\textbf{Primary actor} & \cellcolor[HTML]{E7E6E6}\textbf{Priority} & \cellcolor[HTML]{E7E6E6}\textbf{Supported FRs} \\ \hline
+\endfirsthead
+\hline
+\cellcolor[HTML]{E7E6E6}\textbf{UC ID} & \cellcolor[HTML]{E7E6E6}\textbf{Use case} & \cellcolor[HTML]{E7E6E6}\textbf{Primary actor} & \cellcolor[HTML]{E7E6E6}\textbf{Priority} & \cellcolor[HTML]{E7E6E6}\textbf{Supported FRs} \\ \hline
+\endhead
+\mbox{UC-01} & Manage Account & Player, Field Owner, Referee, Cameraman & Must & AUTH-01 to AUTH-04 \\ \hline
+\mbox{UC-02} & Manage Booking and Service & Player; Field Owner, Referee, Cameraman & Must & SVC-01 to SVC-03, SRCH-01 to SRCH-03, BOOK-01 to BOOK-04, NOTI-01 \\ \hline
+\mbox{UC-03} & Make Payment and Notify (included in \mbox{UC-02}) & Player (supporting: Payment Gateway) & Must & PAY-01, NOTI-01 \\ \hline
+\mbox{UC-04} & Find an Opponent Team (extends \mbox{UC-02}) & Player & Must & OPP-01 to OPP-05, NOTI-01 \\ \hline
+\mbox{UC-05} & Rate and Review Service & Player (Field Owner, Referee and Cameraman view the ratings) & Should & REV-01, REV-02 \\ \hline
+\end{longtable}
+}
+
+The last column gives the module and number without the prefix FR-. The priority of a use case is the highest priority of the requirements that it supports.
+
+\subsection{\mbox{UC-01}: Manage Account}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2619\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.7281\textwidth-2\tabcolsep\relax}|}
+\caption{\mbox{UC-01}: Manage Account — specification}\\ \hline
+\endfirsthead
+\hline
+\endhead
+\cellcolor[HTML]{E7E6E6}\textbf{ID / name} & \mbox{UC-01} / Manage Account \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Actor / priority} & Player, Field Owner, Referee, Cameraman / Must (proposed) \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Stakeholders and interests} & Users: an account with the correct role. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Trigger / type} & A visitor who is not logged in selects Register or Log in, or a logged-in user opens the account page. External. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Preconditions} & The visitor is not logged in and the email address is not yet registered (for registration); the user has an Active account (for login and update). \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Success postconditions} & An account exists with the chosen role, the user is logged in and sees the dashboard of the role, and changes to the account details are saved. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Failure postconditions} & No account is created or changed, and no session is opened. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Relationships} & Precondition of all other use cases. No include or extend relationship. \\ \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0873\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.6735\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2292\textwidth-2\tabcolsep\relax}|}
+\caption{\mbox{UC-01}: flows and requirement mapping}\\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Step} & \cellcolor[HTML]{E7E6E6}\textbf{Actor action and system response} & \cellcolor[HTML]{E7E6E6}\textbf{Mapped FR IDs} \\ \hline
+\endfirsthead
+\hline
+\cellcolor[HTML]{E7E6E6}\textbf{Step} & \cellcolor[HTML]{E7E6E6}\textbf{Actor action and system response} & \cellcolor[HTML]{E7E6E6}\textbf{Mapped FR IDs} \\ \hline
+\endhead
+1 & The visitor selects a role and enters name, email, phone number, date of birth and password. The system checks that all required fields are filled. & \mbox{FR-AUTH-01} \\ \hline
+2 & The system checks that the email is unique, the date of birth is valid and the password has at least 8 characters, saves the account with a hashed password and status Active, and shows the login page. & \mbox{FR-AUTH-01} \\ \hline
+3 & The user enters email and password. The system checks the credentials and that the account is Active, and creates a session. & \mbox{FR-AUTH-02} \\ \hline
+4 & The system shows the dashboard of the user’s role (player, field owner, referee or cameraman). & \mbox{FR-AUTH-03} \\ \hline
+5 & The user opens the account page, changes name, phone number or password and saves. The system validates the data and saves it. & \mbox{FR-AUTH-04} \\ \hline
+6 & The user selects Log out. The system closes the session and shows the login page. & \mbox{FR-AUTH-02} \\ \hline
+1a & A required field is empty or invalid: the system identifies the field. Return to Step 1. & \mbox{FR-AUTH-01} \\ \hline
+2a & The email is already registered or the password is too short: the system rejects the form with the reason. Return to Step 1. & \mbox{FR-AUTH-01} \\ \hline
+3a & The credentials are wrong or the account is not Active: the system shows the same generic message. The user may retry from Step 3 or end. & \mbox{FR-AUTH-02} \\ \hline
+5a & The new data is invalid (empty name, wrong phone format, wrong current password or a new password shorter than 8 characters): the system rejects it with the reason. Return to Step 5. & \mbox{FR-AUTH-04} \\ \hline
+\end{longtable}
+}
+
+\subsection{\mbox{UC-02}: Manage Booking and Service}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2619\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.7281\textwidth-2\tabcolsep\relax}|}
+\caption{\mbox{UC-02}: Manage Booking and Service — specification}\\ \hline
+\endfirsthead
+\hline
+\endhead
+\cellcolor[HTML]{E7E6E6}\textbf{ID / name} & \mbox{UC-02} / Manage Booking and Service \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Actor / priority} & Player; Field Owner, Referee, Cameraman / Must (proposed) \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Stakeholders and interests} & Providers: control what is offered, when and at what price, and receive clear requests. Player: secure a slot, and optionally a referee and a cameraman, without double booking. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Trigger / type} & The provider opens the service page (steps 1 to 5), or the player opens the search page (steps 6 to 12). External. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Preconditions} & The user is logged in (\\mbox{UC-01}). For booking, providers have already created listings and time slots (steps 1 to 5). \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Success postconditions} & Listings, availability and prices are saved as entered. A booking exists with the status Pending, Approved, Confirmed or Cancelled as the flow reaches, and the slot is held or released accordingly. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Failure postconditions} & Listings, availability and prices are unchanged. No booking is created or changed and the slot stays free. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Relationships} & Steps 1 to 5 (provider) come before steps 6 to 12 (player): the listings, slots and prices are the input of searching and booking. Includes \\mbox{UC-03} Make Payment and Notify (Step 11). Extended by \\mbox{UC-04} Find an Opponent Team, which the player may open first, before searching; if no opponent is found, the player still books the field. \\ \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0873\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.6735\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2292\textwidth-2\tabcolsep\relax}|}
+\caption{\mbox{UC-02}: flows and requirement mapping (steps 1 to 5 service, steps 6 to 12 booking)}\\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Step} & \cellcolor[HTML]{E7E6E6}\textbf{Actor action and system response} & \cellcolor[HTML]{E7E6E6}\textbf{Mapped FR IDs} \\ \hline
+\endfirsthead
+\hline
+\cellcolor[HTML]{E7E6E6}\textbf{Step} & \cellcolor[HTML]{E7E6E6}\textbf{Actor action and system response} & \cellcolor[HTML]{E7E6E6}\textbf{Mapped FR IDs} \\ \hline
+\endhead
+1 & The provider opens the service page. The system shows the provider’s own listings, time slots and prices. & \mbox{FR-SVC-01} \\ \hline
+2 & The provider adds or updates a listing (field details, or the details of the referee or cameraman service) and saves. The system validates and saves it. & \mbox{FR-SVC-01} \\ \hline
+3 & The provider sets the availability by entering date, start time and end time. The system checks that the slot does not overlap another slot and saves it. & \mbox{FR-SVC-02} \\ \hline
+4 & The provider sets the price of the service or slot. The system checks that it is greater than zero and saves it. & \mbox{FR-SVC-03} \\ \hline
+5 & The provider removes a listing or a slot. The system removes it. & \mbox{FR-SVC-01}, \mbox{FR-SVC-02} \\ \hline
+6 & The player enters location, date, time range, service type and an optional price limit. The system lists active fields, referees or cameramen that match, with their price, rating and free slots. & \mbox{FR-SRCH-01}, \mbox{FR-SRCH-02}, \mbox{FR-SRCH-03} \\ \hline
+7 & The player selects a free slot. The system checks again, in real time, that the slot is free and allows only one active booking for it. & \mbox{FR-SRCH-03}, \mbox{FR-BOOK-02} \\ \hline
+8 & The player may add a referee and/or a cameraman who is free for the same period. The system shows the price of each and the total price. & \mbox{FR-BOOK-01} \\ \hline
+9 & The player submits the request. The system saves the booking as Pending, holds the slot and notifies the field owner and the chosen providers. & \mbox{FR-BOOK-01}, \mbox{FR-NOTI-01} \\ \hline
+10 & Each provider accepts or rejects the request for their own listing. When every provider has accepted, the system sets the booking to Approved and notifies the player. & \mbox{FR-BOOK-04}, \mbox{FR-NOTI-01} \\ \hline
+11 & The player pays the Approved booking. This is the included use case \mbox{UC-03} Make Payment and Notify. & \mbox{FR-PAY-01} \\ \hline
+12 & The player opens My bookings to view upcoming and past bookings, and may modify a Pending booking or cancel it. After the player confirms, the system updates the booking, releases the slot and notifies the providers. & \mbox{FR-BOOK-03}, \mbox{FR-NOTI-01} \\ \hline
+2a & A required detail is missing: the system identifies it. Return to Step 2. & \mbox{FR-SVC-01} \\ \hline
+3a & The slot overlaps another slot: the system rejects it. Return to Step 3. & \mbox{FR-SVC-02} \\ \hline
+4a & The price is zero, negative or not a number: the system rejects it. Return to Step 4. & \mbox{FR-SVC-03} \\ \hline
+5a & The listing or slot has an active booking: the system refuses to remove it and nothing changes. & \mbox{FR-SVC-01}, \mbox{FR-SVC-02} \\ \hline
+6a & The date is in the past: the system rejects the search with the reason. Return to Step 6. & \mbox{FR-SRCH-01} \\ \hline
+6b & Nothing matches: the system shows an empty-result message. The player may change the search. & \mbox{FR-SRCH-01}, \mbox{FR-SRCH-02} \\ \hline
+7a & The slot has just been taken: the system rejects the request and refreshes the results. Return to Step 6. & \mbox{FR-SRCH-03}, \mbox{FR-BOOK-02} \\ \hline
+8a & A chosen referee or cameraman is no longer free: the system does not add the service. The player may choose another or continue without. & \mbox{FR-BOOK-01} \\ \hline
+9a & The player withdraws before submitting: no booking is created. The use case ends. & \mbox{FR-BOOK-01} \\ \hline
+9b & Saving fails: the system reports the failure and creates no partial booking. The use case ends unsuccessfully. & \mbox{FR-BOOK-01} \\ \hline
+10a & A provider rejects the request: the system sets the booking to Rejected, releases the slot and notifies the player. The use case ends. & \mbox{FR-BOOK-04}, \mbox{FR-NOTI-01} \\ \hline
+10b & No answer within 24 hours (proposed): the system sets the booking to Expired, releases the slot and notifies the player. The use case ends. & \mbox{FR-BOOK-04}, \mbox{FR-NOTI-01} \\ \hline
+12a & The booking is cancelled less than 24 hours before the start time (proposed cut-off): the system refuses and the booking stays unchanged. & \mbox{FR-BOOK-03} \\ \hline
+12b & A modified booking needs a slot or provider that is not free: the system rejects the change and keeps the original booking. & \mbox{FR-BOOK-02}, \mbox{FR-BOOK-03} \\ \hline
+12c & The player does not confirm the cancellation: the booking stays unchanged. & \mbox{FR-BOOK-03} \\ \hline
+\end{longtable}
+}
+
+\subsection{\mbox{UC-03}: Make Payment and Notify}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2619\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.7281\textwidth-2\tabcolsep\relax}|}
+\caption{\mbox{UC-03}: Make Payment and Notify — specification}\\ \hline
+\endfirsthead
+\hline
+\endhead
+\cellcolor[HTML]{E7E6E6}\textbf{ID / name} & \mbox{UC-03} / Make Payment and Notify \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Actor / priority} & Player (supporting: Payment Gateway) / Must (proposed) \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Stakeholders and interests} & Player: pay safely and get proof. Providers: be paid. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Trigger / type} & The player selects Pay on an Approved booking (Step 11 of \mbox{UC-02}). External. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Preconditions} & The player is logged in and the booking has status Approved. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Success postconditions} & A payment record exists, the booking status is Confirmed and the affected users are notified. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Failure postconditions} & No payment record with status Success exists and the booking is not Confirmed. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Relationships} & Included in \mbox{UC-02} (<<include>>). The payment gateway is an external system. \\ \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0873\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.6735\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2292\textwidth-2\tabcolsep\relax}|}
+\caption{\mbox{UC-03}: flows and requirement mapping}\\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Step} & \cellcolor[HTML]{E7E6E6}\textbf{Actor action and system response} & \cellcolor[HTML]{E7E6E6}\textbf{Mapped FR IDs} \\ \hline
+\endfirsthead
+\hline
+\cellcolor[HTML]{E7E6E6}\textbf{Step} & \cellcolor[HTML]{E7E6E6}\textbf{Actor action and system response} & \cellcolor[HTML]{E7E6E6}\textbf{Mapped FR IDs} \\ \hline
+\endhead
+1 & The player selects Pay. The system shows the total amount and sends the payment request to the payment gateway. & \mbox{FR-PAY-01} \\ \hline
+2 & The player completes the payment at the gateway and the gateway returns the result. & \mbox{FR-PAY-01} \\ \hline
+3 & On success the system saves the payment with the commission, sets the booking to Confirmed and notifies the player and the providers. & \mbox{FR-PAY-01}, \mbox{FR-NOTI-01} \\ \hline
+4 & Before the match starts (24 hours before, proposed), the system sends a reminder to the player and the providers. & \mbox{FR-NOTI-01} \\ \hline
+2a & The payment fails or is cancelled: the system shows an error and the booking stays Approved. The player may retry from Step 1. & \mbox{FR-PAY-01} \\ \hline
+2b & No successful payment within 30 minutes of approval (proposed): the system releases the slot, sets the booking to Expired and notifies the player. & \mbox{FR-PAY-01}, \mbox{FR-NOTI-01} \\ \hline
+\end{longtable}
+}
+
+\subsection{\mbox{UC-04}: Find an Opponent Team}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2619\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.7281\textwidth-2\tabcolsep\relax}|}
+\caption{\mbox{UC-04}: Find an Opponent Team — specification}\\ \hline
+\endfirsthead
+\hline
+\endhead
+\cellcolor[HTML]{E7E6E6}\textbf{ID / name} & \mbox{UC-04} / Find an Opponent Team \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Actor / priority} & Player / Must (proposed) \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Stakeholders and interests} & Player: a fair opponent at a suitable time. Other teams: relevant match requests. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Trigger / type} & The player opens Find an Opponent Team, usually before searching for a field (\mbox{UC-02}). External. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Preconditions} & The player is logged in. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Success postconditions} & The player belongs to a team, and either a match request of another team is accepted and set to Matched, or an own match request is posted as Open. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Failure postconditions} & No team, request or match status changes. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Relationships} & Extends \mbox{UC-02} (<<extend>>): optional, used when the player wants an opponent before booking. If none is found, the player books anyway and the own match request stays Open. \\ \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0873\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.6735\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2292\textwidth-2\tabcolsep\relax}|}
+\caption{\mbox{UC-04}: flows and requirement mapping}\\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Step} & \cellcolor[HTML]{E7E6E6}\textbf{Actor action and system response} & \cellcolor[HTML]{E7E6E6}\textbf{Mapped FR IDs} \\ \hline
+\endfirsthead
+\hline
+\cellcolor[HTML]{E7E6E6}\textbf{Step} & \cellcolor[HTML]{E7E6E6}\textbf{Actor action and system response} & \cellcolor[HTML]{E7E6E6}\textbf{Mapped FR IDs} \\ \hline
+\endhead
+1 & The player creates a team or joins an existing team. The system saves the team membership. & \mbox{FR-OPP-01} \\ \hline
+2 & The player browses the open match requests of other teams. The system matches them by location, time and skill level and lists them from the closest match. & \mbox{FR-OPP-03}, \mbox{FR-OPP-04} \\ \hline
+3 & The player selects a request and accepts it. The system checks that the request is still Open and does not belong to the player’s own team, and sets it to Matched so that no one else can accept it. & \mbox{FR-OPP-05} \\ \hline
+4 & The system notifies both teams. The other team (Team B) receives the notification that an opponent was found. & \mbox{FR-OPP-05}, \mbox{FR-NOTI-01} \\ \hline
+1a & The team name is empty or already used, or the team to join does not exist: the system rejects it with the reason. Return to Step 1. & \mbox{FR-OPP-01} \\ \hline
+2a & Nothing matches: the system shows an empty-result message. The player posts an own match request with date, time, location and skill level. The system checks the input and saves the request as Open. The use case ends; the player may book a field without an opponent. & \mbox{FR-OPP-02}, \mbox{FR-OPP-03}, \mbox{FR-OPP-04} \\ \hline
+2b & A required field is missing or the date is in the past: the system identifies the problem. Return to Step 2a. & \mbox{FR-OPP-02} \\ \hline
+3a & The request is no longer Open, or it belongs to the player’s own team: the system rejects the acceptance. Return to Step 2. & \mbox{FR-OPP-05} \\ \hline
+\end{longtable}
+}
+
+\subsection{\mbox{UC-05}: Rate and Review Service}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2619\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.7281\textwidth-2\tabcolsep\relax}|}
+\caption{\mbox{UC-05}: Rate and Review Service — specification}\\ \hline
+\endfirsthead
+\hline
+\endhead
+\cellcolor[HTML]{E7E6E6}\textbf{ID / name} & \mbox{UC-05} / Rate and Review Service \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Actor / priority} & Player (Field Owner, Referee and Cameraman view the ratings) / Should (proposed) \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Stakeholders and interests} & Players and providers: trust built on past matches. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Trigger / type} & The player opens a Completed booking, or a provider opens the ratings page. External. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Preconditions} & The user is logged in. For a review, the player owns a Completed booking (Confirmed and its end time has passed). \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Success postconditions} & One rating (and optional comment) is saved for each rated service, and providers see the ratings of their own service. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Failure postconditions} & No review is saved. \\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Relationships} & Uses the bookings from \mbox{UC-02}. The ratings are shown in the search results of \mbox{UC-02}. \\ \hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0873\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.6735\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2292\textwidth-2\tabcolsep\relax}|}
+\caption{\mbox{UC-05}: flows and requirement mapping}\\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Step} & \cellcolor[HTML]{E7E6E6}\textbf{Actor action and system response} & \cellcolor[HTML]{E7E6E6}\textbf{Mapped FR IDs} \\ \hline
+\endfirsthead
+\hline
+\cellcolor[HTML]{E7E6E6}\textbf{Step} & \cellcolor[HTML]{E7E6E6}\textbf{Actor action and system response} & \cellcolor[HTML]{E7E6E6}\textbf{Mapped FR IDs} \\ \hline
+\endhead
+1 & The player selects a Completed booking. The system shows the field, referee and cameraman that can be rated. & \mbox{FR-REV-01} \\ \hline
+2 & The player enters a rating from 1 to 5 and an optional comment of up to 300 characters for each service and submits. The system saves each review. & \mbox{FR-REV-01} \\ \hline
+3 & A field owner, referee or cameraman opens the ratings page. The system shows the average rating and the reviews of the provider’s own service only. & \mbox{FR-REV-02} \\ \hline
+1a & The booking is not Completed: the system refuses. The use case ends. & \mbox{FR-REV-01} \\ \hline
+2a & The service was already reviewed for this booking: the system rejects the second review. The use case ends. & \mbox{FR-REV-01} \\ \hline
+3a & The service has no review yet: the system shows a message that there is no rating. & \mbox{FR-REV-02} \\ \hline
+\end{longtable}
+}
+
+\section{Functional Requirements Catalogue}
+
+Each requirement states one observable behaviour with “shall” and has an ID, a source, a priority, the use case steps that it supports and a verification note. The verification notes guide later test-case design; they are not test results. The mapping is generated from the flow tables in Section 3.1 so that the two always agree. Priorities are proposed and are not yet validated (Section 2.4). The requirements are grouped by module and not by actor. The total is 24.
+
+\subsection{Account Management}
+
+\noindent \textbf{\mbox{FR-AUTH-01}}\par\nopagebreak
+
+\noindent The system shall create a user account with the selected role (player, field owner, referee or cameraman) only when name, email, password, phone number and date of birth are filled, the email address is not already registered and the password has at least 8 characters.
+
+{\small \noindent \textit{Source: \mbox{SRC-01}. Priority: Must. Mapping: \mbox{UC-01}: 1, 2, 1a, 2a. Verification: Submit each missing-field combination, a duplicate email, a short password and a valid form; only the valid form creates an account with the selected role.}}
+
+\noindent \textbf{\mbox{FR-AUTH-02}}\par\nopagebreak
+
+\noindent The system shall establish an authenticated session only when the credentials match an Active account, shall display the same message for an unknown email, a wrong password or an account that is not Active, and shall invalidate the session on logout.
+
+{\small \noindent \textit{Source: \mbox{SRC-01}. Priority: Must. Mapping: \mbox{UC-01}: 3, 6, 3a. Verification: Log in with valid, invalid and inactive accounts and compare the messages; after logout, a protected request using the old session is denied.}}
+
+\noindent \textbf{\mbox{FR-AUTH-03}}\par\nopagebreak
+
+\noindent The system shall redirect a user to the dashboard of the user’s role (player, field owner, referee or cameraman) after a successful login.
+
+{\small \noindent \textit{Source: \mbox{SRC-01}. Priority: Must. Mapping: \mbox{UC-01}: 4. Verification: Log in with one account of each role and check the dashboard that opens; a user cannot open the dashboard of another role.}}
+
+\noindent \textbf{\mbox{FR-AUTH-04}}\par\nopagebreak
+
+\noindent The system shall allow a logged-in user to update the name, phone number and password of their own account, and shall require the current password and a new password of at least 8 characters to change the password.
+
+{\small \noindent \textit{Source: \mbox{SRC-01}. Priority: Should. Mapping: \mbox{UC-01}: 5, 5a. Verification: Change each field with valid and invalid data; check that a wrong current password and a short new password are rejected and that the new password works at the next login.}}
+
+\subsection{Service Management}
+
+\noindent \textbf{\mbox{FR-SVC-01}}\par\nopagebreak
+
+\noindent The system shall allow a field owner, referee or cameraman to add, update and remove their own service listing (field details or service details), and shall refuse to remove a listing that has an active booking.
+
+{\small \noindent \textit{Source: \mbox{SRC-01}. Priority: Must. Mapping: \mbox{UC-02}: 1, 2, 5, 2a, 5a. Verification: Add, update and remove a listing; try to remove a listing with and without an active booking; a provider cannot change the listing of another provider.}}
+
+\noindent \textbf{\mbox{FR-SVC-02}}\par\nopagebreak
+
+\noindent The system shall allow a field owner, referee or cameraman to set their availability as time slots with a date, a start time and an end time, with no overlapping slots, and shall refuse to remove a slot that has an active booking.
+
+{\small \noindent \textit{Source: \mbox{SRC-01}. Priority: Must. Mapping: \mbox{UC-02}: 3, 5, 3a, 5a. Verification: Add valid and overlapping slots; try to remove a slot with and without an active booking; check that new slots appear in the search results.}}
+
+\noindent \textbf{\mbox{FR-SVC-03}}\par\nopagebreak
+
+\noindent The system shall allow a field owner, referee or cameraman to set the price of their service or slot, and shall accept only a price greater than zero.
+
+{\small \noindent \textit{Source: \mbox{SRC-01}, \mbox{SRC-02}. Priority: Must. Mapping: \mbox{UC-02}: 4, 4a. Verification: Save prices of zero, a negative number, text and a valid amount; only the valid amount is saved and shown to players.}}
+
+\subsection{Search and Availability}
+
+\noindent \textbf{\mbox{FR-SRCH-01}}\par\nopagebreak
+
+\noindent The system shall allow a player to search for fields by location, price, rating and date, and shall return only active fields that have at least one free time slot matching the entered values, with an empty-result message when none match.
+
+{\small \noindent \textit{Source: \mbox{SRC-01}, \mbox{SRC-04}. Priority: Must. Mapping: \mbox{UC-02}: 6, 6a, 6b. Verification: Create matching and non-matching fields and slots; check that the result list equals the matching set for each filter and that a past date is rejected.}}
+
+\noindent \textbf{\mbox{FR-SRCH-02}}\par\nopagebreak
+
+\noindent The system shall allow a player to search for referees and cameramen by location, price, rating and date, and shall return only active providers that are free at the entered date.
+
+{\small \noindent \textit{Source: \mbox{SRC-01}. Priority: Must. Mapping: \mbox{UC-02}: 6, 6b. Verification: Create matching and non-matching referees and cameramen; check the results for each filter and the empty-result message.}}
+
+\noindent \textbf{\mbox{FR-SRCH-03}}\par\nopagebreak
+
+\noindent The system shall display the real-time availability of fields, referees and cameramen for a selected match slot, and shall refresh it when a slot is taken or released.
+
+{\small \noindent \textit{Source: \mbox{SRC-01}, \mbox{SRC-04}. Priority: Must. Mapping: \mbox{UC-02}: 6, 7, 7a. Verification: Open the same slot in two sessions; after one session books it, the other shows it as unavailable at the next refresh or selection.}}
+
+\subsection{Booking}
+
+\noindent \textbf{\mbox{FR-BOOK-01}}\par\nopagebreak
+
+\noindent The system shall create a booking with status Pending for a free time slot of a field in one booking flow, with an optional referee and/or cameraman available for the same period, and shall show the total price before the player submits the request.
+
+{\small \noindent \textit{Source: \mbox{SRC-01}. Priority: Must. Mapping: \mbox{UC-02}: 8, 9, 8a, 9a, 9b. Verification: Submit a booking with and without a referee and cameraman; check the saved booking, the total price and the Pending status. Simulate a save failure and confirm that no partial booking remains.}}
+
+\noindent \textbf{\mbox{FR-BOOK-02}}\par\nopagebreak
+
+\noindent The system shall allow only one active booking (Pending, Approved or Confirmed) for the same time slot, including when two requests for that slot are submitted at the same moment.
+
+{\small \noindent \textit{Source: \mbox{SRC-01}, \mbox{SRC-04}. Priority: Must. Mapping: \mbox{UC-02}: 7, 7a, 12b. Verification: Submit two requests for the same slot concurrently; exactly one is accepted and the other receives a slot-unavailable response.}}
+
+\noindent \textbf{\mbox{FR-BOOK-03}}\par\nopagebreak
+
+\noindent The system shall allow a player to view their upcoming and past bookings, to modify a Pending booking, and to cancel a Pending or Confirmed booking at least 24 hours before its start time (proposed cut-off); after the player confirms a cancellation, the status shall be set to Cancelled and the slot released.
+
+{\small \noindent \textit{Source: \mbox{SRC-01}. Priority: Should. Mapping: \mbox{UC-02}: 12, 12a, 12b, 12c. Verification: View the list as the owner and as another user; modify a booking to a free and to a taken slot; cancel just before, at and after the cut-off; confirm and decline the cancellation and check the slot status.}}
+
+\noindent \textbf{\mbox{FR-BOOK-04}}\par\nopagebreak
+
+\noindent The system shall allow a field owner, referee or cameraman to accept or reject a Pending request for their own listing, shall set the booking to Approved when every requested provider has accepted and to Rejected when any provider rejects, and shall set it to Expired and release the slot if no response is given within 24 hours (proposed).
+
+{\small \noindent \textit{Source: \mbox{SRC-01}. Priority: Must. Mapping: \mbox{UC-02}: 10, 10a, 10b. Verification: Accept and reject as each provider type; check the booking status for all combinations and the expiry after the time limit; a provider cannot see requests for other listings.}}
+
+\subsection{Payment and Notification}
+
+\noindent \textbf{\mbox{FR-PAY-01}}\par\nopagebreak
+
+\noindent The system shall allow a player to pay an Approved booking online by sending the payment to the external payment gateway, shall save a payment record with the commission and set the booking to Confirmed only after the gateway reports success, and shall release the time slot if no successful payment is recorded within 30 minutes of approval (proposed).
+
+{\small \noindent \textit{Source: \mbox{SRC-01}, \mbox{SRC-02}, \mbox{SRC-04}. Priority: Must. Mapping: \mbox{UC-02}: 11; \mbox{UC-03}: 1, 2, 3, 2a, 2b. Verification: Pay successfully, with a failed payment and with no payment; check the payment record, the booking status and the slot after each case.}}
+
+\noindent \textbf{\mbox{FR-NOTI-01}}\par\nopagebreak
+
+\noindent The system shall send an in-app notification to each affected user when a booking is created, approved, rejected, cancelled, expired or confirmed, shall send a reminder to the player and the providers before the match starts (24 hours before, proposed), and shall send a notification to both teams when a match is found.
+
+{\small \noindent \textit{Source: \mbox{SRC-01}. Priority: Must. Mapping: \mbox{UC-02}: 9, 10, 12, 10a, 10b; \mbox{UC-03}: 3, 4, 2b; \mbox{UC-04}: 4. Verification: Trigger each event and check that exactly the affected users receive one notification with the correct text; check the reminder time.}}
+
+\subsection{Opponent Team}
+
+\noindent \textbf{\mbox{FR-OPP-01}}\par\nopagebreak
+
+\noindent The system shall allow a player to create a team with a name, or to join an existing team, and shall refuse an empty or duplicate team name.
+
+{\small \noindent \textit{Source: \mbox{SRC-01}, \mbox{SRC-03}. Priority: Must. Mapping: \mbox{UC-04}: 1, 1a. Verification: Create a team with a valid, an empty and a duplicate name; join an existing team and check the membership.}}
+
+\noindent \textbf{\mbox{FR-OPP-02}}\par\nopagebreak
+
+\noindent The system shall allow a player to post a match request with date, time, location and skill level (beginner, intermediate or advanced), shall refuse a request with a missing field or a past date, and shall save a valid request with status Open.
+
+{\small \noindent \textit{Source: \mbox{SRC-01}, \mbox{SRC-03}. Priority: Must. Mapping: \mbox{UC-04}: 2a, 2b. Verification: Post valid requests and requests with a missing field and a past date; check the saved status.}}
+
+\noindent \textbf{\mbox{FR-OPP-03}}\par\nopagebreak
+
+\noindent The system shall allow a player to browse the Open match requests of other teams and shall display an empty-result message when there are none.
+
+{\small \noindent \textit{Source: \mbox{SRC-01}, \mbox{SRC-03}. Priority: Must. Mapping: \mbox{UC-04}: 2, 2a. Verification: Create Open, Matched and own-team requests; check that the list shows only the Open requests of other teams.}}
+
+\noindent \textbf{\mbox{FR-OPP-04}}\par\nopagebreak
+
+\noindent The system shall match teams on location, time and skill level and shall list the Open match requests from the closest match to the least close match.
+
+{\small \noindent \textit{Source: \mbox{SRC-03}. Priority: Must. Mapping: \mbox{UC-04}: 2, 2a. Verification: Post requests that differ in location, time and level; check that the order follows the closeness of the three values.}}
+
+\noindent \textbf{\mbox{FR-OPP-05}}\par\nopagebreak
+
+\noindent The system shall allow a player to accept the Open match request of another team, shall set the request to Matched so that no other team can accept it, and shall notify both teams.
+
+{\small \noindent \textit{Source: \mbox{SRC-03}. Priority: Should. Mapping: \mbox{UC-04}: 3, 3a, 4. Verification: Accept a request in two sessions at the same time; the first becomes Matched and the second is rejected; both teams receive a notification.}}
+
+\subsection{Rating and Review}
+
+\noindent \textbf{\mbox{FR-REV-01}}\par\nopagebreak
+
+\noindent The system shall allow the player of a Completed booking to submit one rating (1 to 5) and an optional comment of up to 300 characters for each field, referee and cameraman of that booking, and shall reject a second review of the same service for the same booking.
+
+{\small \noindent \textit{Source: \mbox{SRC-01}, \mbox{SRC-02}. Priority: Should. Mapping: \mbox{UC-05}: 1, 2, 1a, 2a. Verification: Review a Completed booking, a booking that is not Completed and the same service twice; check the stored reviews.}}
+
+\noindent \textbf{\mbox{FR-REV-02}}\par\nopagebreak
+
+\noindent The system shall allow a field owner, referee or cameraman to view the average rating and the reviews of their own service, and shall not show them the reviews of other providers.
+
+{\small \noindent \textit{Source: \mbox{SRC-01}, \mbox{SRC-02}. Priority: Should. Mapping: \mbox{UC-05}: 3, 3a. Verification: Log in as each provider type with and without reviews; check the average and the list, and that other providers’ reviews are not shown.}}
+
+\section{Non-functional Requirements}
+
+Non-functional requirements are grouped by quality attribute. Each one states a metric, the conditions and the verification method. All thresholds are targets proposed by the author for this project and must be agreed with the supervisor. Requirements marked “system-wide” do not belong to one use case step. The sources are the SPMP (\mbox{SRC-01}) and the Business Model Canvas (\mbox{SRC-02}).
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1974\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.4459\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2142\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1326\textwidth-2\tabcolsep\relax}|}
+\caption{Non-functional requirements}\\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{ID} & \cellcolor[HTML]{E7E6E6}\textbf{Requirement (metric and conditions)} & \cellcolor[HTML]{E7E6E6}\textbf{Verification} & \cellcolor[HTML]{E7E6E6}\textbf{Source / priority} \\ \hline
+\endfirsthead
+\hline
+\cellcolor[HTML]{E7E6E6}\textbf{ID} & \cellcolor[HTML]{E7E6E6}\textbf{Requirement (metric and conditions)} & \cellcolor[HTML]{E7E6E6}\textbf{Verification} & \cellcolor[HTML]{E7E6E6}\textbf{Source / priority} \\ \hline
+\endhead
+\mbox{NFR-PERF-01} & At least 95\% of searches (\mbox{UC-02}) shall return results within 3 seconds with 100 concurrent users and 5,000 time-slot records in the agreed test environment. & Load test; report environment and percentile. & \mbox{SRC-01} / Must \\ \hline
+\mbox{NFR-PERF-02} & At least 95\% of booking confirmations shall be shown within 5 seconds after the payment gateway returns a successful result. & Timed test of \mbox{UC-03} with test payments. & \mbox{SRC-01} / Should \\ \hline
+\mbox{NFR-SEC-01} & All pages shall be served over HTTPS and the system shall not accept credentials over plain HTTP. & Network check in the deployed test environment. & \mbox{SRC-01} / Must \\ \hline
+\mbox{NFR-SEC-02} & Passwords shall be stored only as salted hashes. & Inspect stored data; no plain-text password exists. & \mbox{SRC-01} / Must \\ \hline
+\mbox{NFR-SEC-03} & Each protected function shall be available only to the roles in Table 1.1 (role-based access). & Try every function with every role; unauthorised attempts are denied. & \mbox{SRC-01} / Must \\ \hline
+\mbox{NFR-SEC-04} & The system shall not store payment card numbers; card data shall be handled only by the payment gateway. & Inspect database and logs after test payments. & \mbox{SRC-02} / Must \\ \hline
+\mbox{NFR-SEC-05} & All user input shall be validated so that SQL injection attempts on every input field do not change or reveal data. & Injection tests on all forms. & \mbox{SRC-01} / Must \\ \hline
+\mbox{NFR-SEC-06} & A session shall end after 30 minutes without activity. & Wait test; the next request needs a new login. & \mbox{SRC-01} / Should \\ \hline
+\mbox{NFR-REL-01} & The system shall be available at least 99\% of the time during the demonstration and testing period. & Uptime log for the period. & \mbox{SRC-01} / Should \\ \hline
+\mbox{NFR-REL-02} & After a simulated database failure, service shall be restored within 60 minutes from a backup that is at most 24 hours old. & Documented restore exercise. & \mbox{SRC-01} / Should \\ \hline
+\mbox{NFR-USE-01} & At least 8 of 10 representative first-time users shall complete a field booking (\mbox{UC-02}) within 5 minutes without help. & Usability test; record completion and time. & \mbox{SRC-01} / Should \\ \hline
+\mbox{NFR-USE-02} & The user interface shall be in English and use the same terms as Section 1.4. & Review of all pages. & \mbox{SRC-01} / Must \\ \hline
+\mbox{NFR-COMP-01} & The system shall work on the current and previous major versions of Chrome, Edge, Firefox and Safari. & Run the main use cases in each browser. & \mbox{SRC-01} / Must \\ \hline
+\mbox{NFR-COMP-02} & Pages shall adapt to screen widths from 360 px to 1920 px without sideways scrolling. & Check each page at 360, 768 and 1920 px. & \mbox{SRC-01} / Must \\ \hline
+\end{longtable}
+}
+
+\chapter{Requirements Analysis and Traceability}
+
+The analysis models in this chapter are used to check that the requirements of Chapter 3 are consistent and complete. They use the same actor names, entity names, statuses and UC and FR IDs as Chapter 3.
+
+\section{Activity Diagrams}
+
+Each use case has one activity diagram and one sequence diagram (Section 4.3). The two diagrams show the same steps, branches and requirements, so they can be compared line by line. Every action and decision carries the FR ID that it implements, written in square brackets. Each activity diagram has one swimlane for each actor of the use case; the system has no lane of its own, so the actions of the system are shown in the lane of the actor that starts or receives them. They use the UC IDs, statuses and step names of Chapter 3.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{media/act_uc01.pdf}
+\caption{Activity diagram of \mbox{UC-01} Manage Account (\mbox{FR-AUTH-01} to \mbox{FR-AUTH-04})}
+\end{figure}
+
+\clearpage\newgeometry{left=1cm,right=1cm,top=1cm,bottom=1.2cm}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{media/act_uc02.pdf}
+\caption{Activity diagram of \mbox{UC-02} Manage Booking and Service (\mbox{FR-SVC-01} to \mbox{FR-SVC-03}, \mbox{FR-SRCH-01} to \mbox{FR-SRCH-03}, \mbox{FR-BOOK-01} to \mbox{FR-BOOK-04}, \mbox{FR-NOTI-01})}
+\end{figure}
+\clearpage\restoregeometry
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{media/act_uc03.pdf}
+\caption{Activity diagram of \mbox{UC-03} Make Payment and Notify (\mbox{FR-PAY-01}, \mbox{FR-NOTI-01})}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{media/act_uc04.pdf}
+\caption{Activity diagram of \mbox{UC-04} Find an Opponent Team (\mbox{FR-OPP-01} to \mbox{FR-OPP-05}, \mbox{FR-NOTI-01})}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{media/act_uc05.pdf}
+\caption{Activity diagram of \mbox{UC-05} Rate and Review Service (\mbox{FR-REV-01}, \mbox{FR-REV-02})}
+\end{figure}
+
+\section{Domain Class Diagram}
+
+The domain class diagram has the business classes of FootRival, their attributes and their associations. It is kept at the analysis level: methods, controllers and database details are left to the SDD. Figure~\ref{fig:class} shows the classes. Player, Field Owner, Referee and Cameraman are users; the last three are service providers.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.75\textheight,keepaspectratio,width=\textwidth]{media/class_diagram.png}
+\caption{Domain class diagram of FootRival}\label{fig:class}
+\end{figure}
+
+The classes support the requirements as follows. User supports \mbox{FR-AUTH-01} to \mbox{FR-AUTH-04}. Team and MatchRequest support \mbox{FR-OPP-01} to \mbox{FR-OPP-05}. Field, TimeSlot and ServiceListing support \mbox{FR-SVC-01} to \mbox{FR-SVC-03}, \mbox{FR-SRCH-01} to \mbox{FR-SRCH-03} and \mbox{FR-BOOK-02}. Booking and Payment support \mbox{FR-BOOK-01}, \mbox{FR-BOOK-03}, \mbox{FR-BOOK-04} and \mbox{FR-PAY-01}. Review supports \mbox{FR-REV-01} and \mbox{FR-REV-02}, and Notification supports \mbox{FR-NOTI-01}.
+
+\section{Sequence Diagrams}
+
+Each sequence diagram matches the activity diagram of the same use case and carries the same FR IDs. The lifelines have the same names as the classes in Figure~\ref{fig:class}. The actors are shown as stick figures; the payment gateway is an external system and is not a class of FootRival.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{media/seq_uc01.png}
+\caption{Sequence diagram of \mbox{UC-01} Manage Account (\mbox{FR-AUTH-01} to \mbox{FR-AUTH-04})}
+\end{figure}
+
+\clearpage\newgeometry{left=1cm,right=1cm,top=1cm,bottom=1.2cm}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{media/seq_uc02.png}
+\caption{Sequence diagram of \mbox{UC-02} Manage Booking and Service (\mbox{FR-SVC-01} to \mbox{FR-SVC-03}, \mbox{FR-SRCH-01} to \mbox{FR-SRCH-03}, \mbox{FR-BOOK-01} to \mbox{FR-BOOK-04}, \mbox{FR-NOTI-01})}
+\end{figure}
+\clearpage\restoregeometry
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{media/seq_uc03.png}
+\caption{Sequence diagram of \mbox{UC-03} Make Payment and Notify (\mbox{FR-PAY-01}, \mbox{FR-NOTI-01})}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{media/seq_uc04.png}
+\caption{Sequence diagram of \mbox{UC-04} Find an Opponent Team (\mbox{FR-OPP-01} to \mbox{FR-OPP-05}, \mbox{FR-NOTI-01})}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{media/seq_uc05.png}
+\caption{Sequence diagram of \mbox{UC-05} Rate and Review Service (\mbox{FR-REV-01}, \mbox{FR-REV-02})}
+\end{figure}
+
+\section{CRUD Matrix}
+
+Table 4.1 maps each use case to the entities that it creates (C), reads (R), updates (U) or deletes (D). A dash means no interaction. Deletion appears only for listings and slots (\mbox{UC-02}), where the requirements allow it. Cancelling a booking updates its status and does not delete it. Authentication and session records are outside this matrix.
+
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1700\textwidth-2\tabcolsep\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0725\textwidth-2\tabcolsep\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0725\textwidth-2\tabcolsep\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0948\textwidth-2\tabcolsep\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0948\textwidth-2\tabcolsep\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0948\textwidth-2\tabcolsep\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0725\textwidth-2\tabcolsep\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0614\textwidth-2\tabcolsep\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0725\textwidth-2\tabcolsep\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0614\textwidth-2\tabcolsep\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0614\textwidth-2\tabcolsep\relax}|}
+\caption{CRUD matrix of FootRival (Slot = TimeSlot, Svc = ServiceListing, Book = Booking, Pay = Payment, Match = MatchRequest, Rev = Review, Noti = Notification)}\\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Use case} & \cellcolor[HTML]{E7E6E6}\textbf{User} & \cellcolor[HTML]{E7E6E6}\textbf{Team} & \cellcolor[HTML]{E7E6E6}\textbf{Field} & \cellcolor[HTML]{E7E6E6}\textbf{Slot} & \cellcolor[HTML]{E7E6E6}\textbf{Svc} & \cellcolor[HTML]{E7E6E6}\textbf{Book} & \cellcolor[HTML]{E7E6E6}\textbf{Pay} & \cellcolor[HTML]{E7E6E6}\textbf{Match} & \cellcolor[HTML]{E7E6E6}\textbf{Rev} & \cellcolor[HTML]{E7E6E6}\textbf{Noti} \\ \hline
+\endfirsthead
+\hline
+\cellcolor[HTML]{E7E6E6}\textbf{Use case} & \cellcolor[HTML]{E7E6E6}\textbf{User} & \cellcolor[HTML]{E7E6E6}\textbf{Team} & \cellcolor[HTML]{E7E6E6}\textbf{Field} & \cellcolor[HTML]{E7E6E6}\textbf{Slot} & \cellcolor[HTML]{E7E6E6}\textbf{Svc} & \cellcolor[HTML]{E7E6E6}\textbf{Book} & \cellcolor[HTML]{E7E6E6}\textbf{Pay} & \cellcolor[HTML]{E7E6E6}\textbf{Match} & \cellcolor[HTML]{E7E6E6}\textbf{Rev} & \cellcolor[HTML]{E7E6E6}\textbf{Noti} \\ \hline
+\endhead
+\mbox{UC-01}: Manage Account & C,R,U & — & — & — & — & — & — & — & — & — \\ \hline
+\mbox{UC-02}: Manage Booking and Service & R & — & C,R,U,D & C,R,U,D & C,R,U,D & C,R,U & — & — & R & C \\ \hline
+\mbox{UC-03}: Make Payment and Notify & — & — & — & — & — & R,U & C & — & — & C \\ \hline
+\mbox{UC-04}: Find an Opponent Team & R & C,R,U & — & — & — & R & — & C,R,U & — & C \\ \hline
+\mbox{UC-05}: Rate and Review Service & — & — & — & — & — & R & — & — & C,R & — \\ \hline
+\end{longtable}
+}
+
+\section{Requirement Coverage and RTM Link}
+
+The step-to-FR mapping in Section 3.1 and the reverse mapping in Section 3.2 provide traceability inside the SRS. Table 4.2 repeats the reverse mapping for all requirements. At build time of this version, every mapped ID was checked to exist, every functional requirement is supported by at least one use case step, every use case supports at least one requirement, and every exception step has a requirement.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1826\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3199\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1919\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1599\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1356\textwidth-2\tabcolsep\relax}|}
+\caption{Functional requirement coverage}\\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{FR ID} & \cellcolor[HTML]{E7E6E6}\textbf{Use cases and steps} & \cellcolor[HTML]{E7E6E6}\textbf{Source} & \cellcolor[HTML]{E7E6E6}\textbf{Priority} & \cellcolor[HTML]{E7E6E6}\textbf{Use cases} \\ \hline
+\endfirsthead
+\hline
+\cellcolor[HTML]{E7E6E6}\textbf{FR ID} & \cellcolor[HTML]{E7E6E6}\textbf{Use cases and steps} & \cellcolor[HTML]{E7E6E6}\textbf{Source} & \cellcolor[HTML]{E7E6E6}\textbf{Priority} & \cellcolor[HTML]{E7E6E6}\textbf{Use cases} \\ \hline
+\endhead
+\mbox{FR-AUTH-01} & \mbox{UC-01}: 1, 2, 1a, 2a & \mbox{SRC-01} & Must & 1 \\ \hline
+\mbox{FR-AUTH-02} & \mbox{UC-01}: 3, 6, 3a & \mbox{SRC-01} & Must & 1 \\ \hline
+\mbox{FR-AUTH-03} & \mbox{UC-01}: 4 & \mbox{SRC-01} & Must & 1 \\ \hline
+\mbox{FR-AUTH-04} & \mbox{UC-01}: 5, 5a & \mbox{SRC-01} & Should & 1 \\ \hline
+\mbox{FR-SVC-01} & \mbox{UC-02}: 1, 2, 5, 2a, 5a & \mbox{SRC-01} & Must & 1 \\ \hline
+\mbox{FR-SVC-02} & \mbox{UC-02}: 3, 5, 3a, 5a & \mbox{SRC-01} & Must & 1 \\ \hline
+\mbox{FR-SVC-03} & \mbox{UC-02}: 4, 4a & \mbox{SRC-01}, \mbox{SRC-02} & Must & 1 \\ \hline
+\mbox{FR-SRCH-01} & \mbox{UC-02}: 6, 6a, 6b & \mbox{SRC-01}, \mbox{SRC-04} & Must & 1 \\ \hline
+\mbox{FR-SRCH-02} & \mbox{UC-02}: 6, 6b & \mbox{SRC-01} & Must & 1 \\ \hline
+\mbox{FR-SRCH-03} & \mbox{UC-02}: 6, 7, 7a & \mbox{SRC-01}, \mbox{SRC-04} & Must & 1 \\ \hline
+\mbox{FR-BOOK-01} & \mbox{UC-02}: 8, 9, 8a, 9a, 9b & \mbox{SRC-01} & Must & 1 \\ \hline
+\mbox{FR-BOOK-02} & \mbox{UC-02}: 7, 7a, 12b & \mbox{SRC-01}, \mbox{SRC-04} & Must & 1 \\ \hline
+\mbox{FR-BOOK-03} & \mbox{UC-02}: 12, 12a, 12b, 12c & \mbox{SRC-01} & Should & 1 \\ \hline
+\mbox{FR-BOOK-04} & \mbox{UC-02}: 10, 10a, 10b & \mbox{SRC-01} & Must & 1 \\ \hline
+\mbox{FR-PAY-01} & \mbox{UC-02}: 11; \mbox{UC-03}: 1, 2, 3, 2a, 2b & \mbox{SRC-01}, \mbox{SRC-02}, \mbox{SRC-04} & Must & 2 \\ \hline
+\mbox{FR-NOTI-01} & \mbox{UC-02}: 9, 10, 12, 10a, 10b; \mbox{UC-03}: 3, 4, 2b; \mbox{UC-04}: 4 & \mbox{SRC-01} & Must & 3 \\ \hline
+\mbox{FR-OPP-01} & \mbox{UC-04}: 1, 1a & \mbox{SRC-01}, \mbox{SRC-03} & Must & 1 \\ \hline
+\mbox{FR-OPP-02} & \mbox{UC-04}: 2a, 2b & \mbox{SRC-01}, \mbox{SRC-03} & Must & 1 \\ \hline
+\mbox{FR-OPP-03} & \mbox{UC-04}: 2, 2a & \mbox{SRC-01}, \mbox{SRC-03} & Must & 1 \\ \hline
+\mbox{FR-OPP-04} & \mbox{UC-04}: 2, 2a & \mbox{SRC-03} & Must & 1 \\ \hline
+\mbox{FR-OPP-05} & \mbox{UC-04}: 3, 3a, 4 & \mbox{SRC-03} & Should & 1 \\ \hline
+\mbox{FR-REV-01} & \mbox{UC-05}: 1, 2, 1a, 2a & \mbox{SRC-01}, \mbox{SRC-02} & Should & 1 \\ \hline
+\mbox{FR-REV-02} & \mbox{UC-05}: 3, 3a & \mbox{SRC-01}, \mbox{SRC-02} & Should & 1 \\ \hline
+\end{longtable}
+}
+
+The full RTM is kept as a separate, versioned project artefact whose location is given in Section 1.6. It reuses the requirement IDs of this SRS to link SDD elements, implemented modules and test cases. Implementation and test evidence will be added as the work proceeds, and a requirement that is not implemented will not be marked as passed. \textcolor{red}{[Where the project workflow requires it, record the AI-use declaration with the implementation evidence.]}
+
+\section{Consistency and Validation Review}
+
+Table 4.3 is the checklist to be completed before this SRS is baselined. The items that could be checked automatically for this version are marked Checked; the others must be confirmed by the author and the supervisor.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.6111\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1528\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2261\textwidth-2\tabcolsep\relax}|}
+\caption{Consistency and validation checklist}\\ \hline
+\cellcolor[HTML]{E7E6E6}\textbf{Check} & \cellcolor[HTML]{E7E6E6}\textbf{Status} & \cellcolor[HTML]{E7E6E6}\textbf{Note} \\ \hline
+\endfirsthead
+\hline
+\cellcolor[HTML]{E7E6E6}\textbf{Check} & \cellcolor[HTML]{E7E6E6}\textbf{Status} & \cellcolor[HTML]{E7E6E6}\textbf{Note} \\ \hline
+\endhead
+Every ID is unique and every referenced ID exists. & Checked & 23 FR IDs, 5 UC IDs (one for each module of the SPMP). \\ \hline
+Every FR is supported by a use case step and every UC supports an FR. & Checked & Table 4.2. \\ \hline
+Every step, including alternative and exception steps, has a mapped requirement. & Checked & Section 3.1 flow tables. \\ \hline
+Success, alternative and exception paths have clear outcomes. & To confirm & Author review. \\ \hline
+Scope, actors, use case diagram, descriptions and FR catalogue agree. & To confirm & Author review. \\ \hline
+Requirements state observable behaviour with measurable acceptance criteria. & To confirm & Verification notes are drafts. \\ \hline
+NFRs state realistic conditions and a verification method. & To confirm & Thresholds are proposals. \\ \hline
+CRUD interactions agree with the domain model and the use case flows. & To confirm & Author review. \\ \hline
+Stakeholder decisions and open issues are recorded with owners. & Open & Table 2.5 is not yet completed. \\ \hline
+\end{longtable}
+}
+
+\chapter{Summary}
+
+This SRS specifies FootRival, a web-based platform that combines field, referee and cameraman booking, online payment, opponent matching, and reviews for football and futsal players in Malaysia, starting from Terengganu. It defines 5 user classes, 5 use cases, 23 functional requirements (\mbox{FR-AUTH-01} to \mbox{FR-REV-02}) and 14 non-functional requirements. Every functional requirement is mapped to use case steps, and the analysis models in Chapter 4 give the activities, the domain concepts, the message flows and the data use that support them.
+
+The specification follows from the SPMP and the Business Model Canvas and from the review of Opponent, Playtomic and Meetup. It does not yet contain direct stakeholder evidence or approval. The following matters are outstanding before the design phase:
+
+\begin{itemize}[leftmargin=*]
+
+\item \textbf{Elicitation evidence }(owner: student): complete or delete the marked parts of Sections 2.1 and 2.2 with what was really done.
+
+\item \textbf{Validation of priorities and thresholds }(owner: supervisor and stakeholders): complete the review record in Table 2.5.
+
+\item \textbf{Business rules }(owner: student with stakeholders): the cancellation cut-off of 24 hours, the 24-hour response time, the 30-minute payment time and the refund rule.
+
+\item \textbf{Payment gateway }(owner: student, in the SDD): choice of the provider or the simulated gateway (assumption \mbox{A-02}).
+
+\end{itemize}
+
+These matters do not add new requirements. Once they are resolved, this SRS can be baselined and used as the basis of the SDD and the RTM.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{REFERENCES}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{6pt}
+
+\bibitem{ref1} ISO/IEC/IEEE. (2018). \textit{Systems and software engineering — Life cycle processes — Requirements engineering} (ISO/IEC/IEEE 29148:2018). International Organization for Standardization.
+
+\bibitem{ref2} Sommerville, I. (2016). \textit{Software engineering} (10th ed.). Pearson.
+
+\end{thebibliography}
+
+\appendix
+\renewcommand{\chaptername}{Appendix}
+
+\chapter{Supporting Evidence}
+
+Include relevant interview questions, anonymised findings, observation records, questionnaires and stakeholder validation records. Label each item with its source ID (\mbox{SRC-07} and above) so that it can be referenced from Chapter 2. Include only evidence actually obtained and permitted for submission. \textcolor{red}{[Add your evidence here, or delete this appendix if there is none.]}
+
+\end{document}

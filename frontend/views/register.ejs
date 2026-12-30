@@ -1,0 +1,317 @@
+<%- include('partials/head', { title: 'Create Account' }) %>
+
+<style>
+  .reg-card {
+    max-width: 540px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #e2e8e4;
+  }
+  .reg-label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #1c1e21;
+    margin: 1rem 0 0.45rem;
+  }
+  .reg-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .reg-row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 0.75rem;
+  }
+  .reg-input, .reg-select {
+    width: 100%;
+    height: 52px;
+    padding: 0 14px;
+    border: 1px solid #cbd2d9;
+    border-radius: 12px;
+    font-size: 0.96rem;
+    background: #fff;
+    color: #1c1e21;
+    box-sizing: border-box;
+  }
+  .reg-input:focus, .reg-select:focus {
+    outline: none;
+    border-color: #15653a;
+    box-shadow: 0 0 0 2px rgba(21, 101, 58, 0.14);
+  }
+  .float-box {
+    position: relative;
+  }
+  .float-box label {
+    position: absolute;
+    top: 7px;
+    left: 14px;
+    font-size: 0.74rem;
+    color: #65676b;
+    pointer-events: none;
+  }
+  .float-box input {
+    padding-top: 20px;
+    padding-bottom: 6px;
+  }
+  .eye-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    color: #333;
+    display: flex;
+    align-items: center;
+  }
+  .role-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .role-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.55rem 0.25rem;
+    border: 1px solid #cbd2d9;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  .role-pill input {
+    display: none;
+  }
+  .role-pill:has(input:checked) {
+    border-color: #15653a;
+    background: #eef7f1;
+    color: #15653a;
+  }
+</style>
+
+<div class="reg-card">
+  <h1 style="margin:0 0 4px 0;">Create your account</h1>
+  <p class="muted" style="margin:0 0 1rem 0;">All fields are required unless marked as optional.</p>
+
+  <%- include('partials/errors', { errors }) %>
+
+  <form method="post" action="/register" id="registerForm" novalidate>
+    <!-- Account Role -->
+    <span class="reg-label" style="margin-top:0;">I am a</span>
+    <div class="role-grid">
+      <% [
+        ['player', '⚽', 'Player'],
+        ['owner', '🏟️', 'Field Owner'],
+        ['referee', '🧑‍⚖️', 'Referee'],
+        ['cameraman', '🎥', 'Cameraman']
+      ].forEach(([val, icon, label]) => { %>
+        <label class="role-pill">
+          <input type="radio" name="role" value="<%= val %>" <%= (f.role || 'player') === val ? 'checked' : '' %>>
+          <span style="font-size:1.1rem;"><%= icon %></span>
+          <span><%= label %></span>
+        </label>
+      <% }) %>
+    </div>
+
+    <!-- Name: First name & Surname -->
+    <span class="reg-label">Name</span>
+    <div class="reg-row-2">
+      <input
+        type="text"
+        name="firstName"
+        class="reg-input"
+        placeholder="First name"
+        value="<%= f.firstName || '' %>"
+        required
+      >
+      <input
+        type="text"
+        name="surname"
+        class="reg-input"
+        placeholder="Surname"
+        value="<%= f.surname || '' %>"
+        required
+      >
+    </div>
+
+    <!-- Date of birth: Day / Month / Year -->
+    <span class="reg-label">Date of birth</span>
+    <div class="reg-row-3">
+      <select name="dobDay" class="reg-select" required>
+        <option value="">Day</option>
+        <% for (let d = 1; d <= 31; d++) { %>
+          <option value="<%= d %>" <%= String(f.dobDay || '') === String(d) ? 'selected' : '' %>><%= d %></option>
+        <% } %>
+      </select>
+
+      <select name="dobMonth" class="reg-select" required>
+        <option value="">Month</option>
+        <% ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].forEach((m, idx) => { %>
+          <option value="<%= idx + 1 %>" <%= String(f.dobMonth || '') === String(idx + 1) ? 'selected' : '' %>><%= m %></option>
+        <% }) %>
+      </select>
+
+      <select name="dobYear" class="reg-select" required>
+        <option value="">Year</option>
+        <% for (let y = 2012; y >= 1950; y--) { %>
+          <option value="<%= y %>" <%= String(f.dobYear || '') === String(y) ? 'selected' : '' %>><%= y %></option>
+        <% } %>
+      </select>
+    </div>
+
+    <!-- Gender -->
+    <span class="reg-label">Gender</span>
+    <select name="gender" class="reg-select" required>
+      <option value="">Select your gender</option>
+      <option value="Male" <%= f.gender === 'Male' ? 'selected' : '' %>>Male</option>
+      <option value="Female" <%= f.gender === 'Female' ? 'selected' : '' %>>Female</option>
+      <option value="Prefer not to say" <%= f.gender === 'Prefer not to say' ? 'selected' : '' %>>Prefer not to say</option>
+    </select>
+
+    <!-- Username (can be used to log in) -->
+    <span class="reg-label">Username</span>
+    <input type="text" name="username" class="reg-input" placeholder="e.g. dini_99" value="<%= f.username || '' %>" autocomplete="username" required>
+    <small class="muted" style="display:block; margin-top:6px; font-size:0.82rem;">3 to 20 characters: letters, numbers, dot or underscore. You can log in with it.</small>
+
+    <!-- Sign up with mobile number OR email (separate) -->
+    <span class="reg-label">Sign up with</span>
+    <div class="role-grid" style="grid-template-columns:1fr 1fr;">
+      <label class="role-pill"><input type="radio" name="method" value="mobile" <%= f.method !== 'email' ? 'checked' : '' %>><span style="font-size:1.1rem;">📱</span><span>Mobile number</span></label>
+      <label class="role-pill"><input type="radio" name="method" value="email" <%= f.method === 'email' ? 'checked' : '' %>><span style="font-size:1.1rem;">✉️</span><span>Email</span></label>
+    </div>
+    <div id="mobileBox" style="margin-top:12px;">
+      <div class="float-box">
+        <label for="mobileInput">Mobile number</label>
+        <input type="text" id="mobileInput" name="mobile" class="reg-input" inputmode="numeric" maxlength="11" value="<%= f.mobile || '' %>" autocomplete="tel" required>
+      </div>
+      <small class="muted" style="display:block; margin-top:6px; font-size:0.82rem;">Digits only, 9 to 11 digits (e.g. 0123456789).</small>
+    </div>
+    <div id="emailBox" style="margin-top:12px;">
+      <div class="float-box">
+        <label for="emailInput">Email address</label>
+        <input type="email" id="emailInput" name="email" class="reg-input" value="<%= f.email || '' %>" autocomplete="email" required>
+      </div>
+    </div>
+
+    <!-- Password with Suggest Strong Password & Eye Toggle -->
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span class="reg-label">Password</span>
+      <button
+        type="button"
+        id="suggestPwBtn"
+        style="background:none; border:none; color:#15653a; font-weight:700; font-size:0.84rem; cursor:pointer; margin-top:0.55rem;"
+      >
+        Suggest strong password
+      </button>
+    </div>
+    <div class="float-box">
+      <label for="passwordInput">Password</label>
+      <input
+        type="password"
+        id="passwordInput"
+        name="password"
+        class="reg-input"
+        style="padding-right: 44px;"
+        minlength="8"
+        required
+      >
+      <button type="button" id="togglePwBtn" class="eye-btn" aria-label="Show or hide password">
+        <!-- Eye Open Icon -->
+        <svg id="eyeOpenIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <!-- Eye Off Icon -->
+        <svg id="eyeOffIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+          <line x1="1" y1="1" x2="23" y2="23"/>
+        </svg>
+      </button>
+    </div>
+    <small id="pwHint" class="muted" style="display:block; margin-top:6px; font-size:0.82rem;">
+      At least 8 characters with uppercase, lowercase, a number, and a symbol.
+    </small>
+
+    <button type="submit" class="btn" style="width:100%; margin-top:1.25rem; height:48px; border-radius:12px;">
+      Create account
+    </button>
+  </form>
+
+  <p style="text-align:center; margin:1rem 0 0 0; font-size:0.92rem;">
+    Already registered? <a href="/login">Log in</a>
+  </p>
+</div>
+
+<script>
+  // Show only the chosen sign-up method (the hidden one is disabled so it is not submitted)
+  const mobileBox = document.getElementById('mobileBox');
+  const emailBox = document.getElementById('emailBox');
+  const mobileInput = document.getElementById('mobileInput');
+  const emailInput = document.getElementById('emailInput');
+  function applyMethod() {
+    const email = document.querySelector('input[name="method"]:checked').value === 'email';
+    emailBox.style.display = email ? '' : 'none';
+    mobileBox.style.display = email ? 'none' : '';
+    emailInput.disabled = !email;
+    mobileInput.disabled = email;
+  }
+  document.querySelectorAll('input[name="method"]').forEach(r => r.addEventListener('change', applyMethod));
+  mobileInput.addEventListener('input', () => { mobileInput.value = mobileInput.value.replace(/\D/g, '').slice(0, 11); });
+  applyMethod();
+
+  // Eye icon show/hide password toggle
+  const passwordInput = document.getElementById('passwordInput');
+  const togglePwBtn = document.getElementById('togglePwBtn');
+  const eyeOpenIcon = document.getElementById('eyeOpenIcon');
+  const eyeOffIcon = document.getElementById('eyeOffIcon');
+
+  togglePwBtn.addEventListener('click', () => {
+    const show = passwordInput.type === 'password';
+    passwordInput.type = show ? 'text' : 'password';
+    eyeOpenIcon.style.display = show ? 'none' : 'block';
+    eyeOffIcon.style.display = show ? 'block' : 'none';
+  });
+
+  // Suggest strong password
+  const suggestPwBtn = document.getElementById('suggestPwBtn');
+  const pwHint = document.getElementById('pwHint');
+
+  function makeStrongPassword(len = 14) {
+    const upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+    const lower = 'abcdefghijkmnopqrstuvwxyz';
+    const nums = '23456789';
+    const syms = '!@#$%&*?';
+    const pool = upper + lower + nums + syms;
+    const chars = [
+      upper[Math.floor(Math.random() * upper.length)],
+      lower[Math.floor(Math.random() * lower.length)],
+      nums[Math.floor(Math.random() * nums.length)],
+      syms[Math.floor(Math.random() * syms.length)]
+    ];
+    while (chars.length < len) {
+      chars.push(pool[Math.floor(Math.random() * pool.length)]);
+    }
+    return chars.sort(() => Math.random() - 0.5).join('');
+  }
+
+  suggestPwBtn.addEventListener('click', () => {
+    passwordInput.value = makeStrongPassword();
+    passwordInput.type = 'text';
+    eyeOpenIcon.style.display = 'none';
+    eyeOffIcon.style.display = 'block';
+    pwHint.textContent = 'Strong password generated and shown above — save it before submitting.';
+    pwHint.style.color = '#15653a';
+  });
+</script>
+
+<%- include('partials/foot') %>

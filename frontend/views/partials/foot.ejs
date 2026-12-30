@@ -1,0 +1,11 @@
+</main>
+<% if (typeof rememberLogin !== 'undefined' && rememberLogin) { %><script>
+// Keep the identifier (never the password) of a successful login as a suggestion for next time.
+try {
+  const v = <%- JSON.stringify(rememberLogin).replace(/</g, '\\u003c') %>;
+  const list = JSON.parse(localStorage.getItem('fr_recent') || '[]').filter(x => x !== v);
+  list.unshift(v);
+  localStorage.setItem('fr_recent', JSON.stringify(list.slice(0, 5)));
+} catch (e) {}
+</script><% } %>
+</body></html>

@@ -1,0 +1,26 @@
+<%- include('partials/head', {title:'My profile'}) %>
+<div class="pagehead"><div><h1>My profile</h1><p class="muted" style="margin:0">Update your details. Role: <b><%= ROLES[p.role] %></b></p></div></div>
+<%- include('partials/errors') %>
+<section class="card"><form method="post" action="/profile" class="stack" novalidate>
+<div class="grid">
+<label>Name<input name="name" value="<%= p.name || '' %>" required></label>
+<label>Username<input name="username" value="<%= p.username || '' %>" required></label>
+<label>Email<input type="email" name="email" value="<%= p.email || '' %>" placeholder="you@example.com"></label>
+<label>Mobile number<input name="mobile" inputmode="numeric" maxlength="11" value="<%= p.phone || '' %>" placeholder="0123456789"></label>
+<label>Gender<select name="gender">
+<% ['Male','Female','Prefer not to say'].forEach(g => { %><option <%= p.gender === g ? 'selected' : '' %>><%= g %></option><% }) %></select></label>
+</div>
+<h3 style="margin:8px 0 0">Change password <small class="muted">(leave empty to keep the current one)</small></h3>
+<div class="grid">
+<label>Current password<span class="pw"><input type="password" name="currentPassword" autocomplete="current-password"><button type="button" class="toggle">Show</button></span></label>
+<label>New password<span class="pw"><input type="password" name="newPassword" autocomplete="new-password"><button type="button" class="toggle">Show</button></span></label>
+</div>
+<div><button>Save profile</button></div>
+</form></section>
+<script>
+document.querySelectorAll('.pw .toggle').forEach(t => t.addEventListener('click', () => {
+  const i = t.previousElementSibling, show = i.type === 'password';
+  i.type = show ? 'text' : 'password'; t.textContent = show ? 'Hide' : 'Show';
+}));
+</script>
+<%- include('partials/foot') %>

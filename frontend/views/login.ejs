@@ -1,0 +1,30 @@
+<%- include('partials/head', {title:'Log in', bare:true}) %>
+<div class="auth auth-wrap"><%- include('partials/hero') %>
+<section class="panel"><form method="post" action="/login" class="card stack" novalidate>
+<div><h1>Welcome back</h1><p class="muted" style="margin:0">Log in to manage your matches and services.</p></div>
+<% if (error) { %><div class="alert err" role="alert"><%= error %></div><% } %>
+<label>Username, email or mobile number<input type="text" id="loginId" name="email" list="recentLogins" value="<%= typed %>" autocomplete="username" placeholder="username, you@example.com or 0123456789" required></label>
+<datalist id="recentLogins"></datalist>
+<div class="recent" id="recentChips" hidden></div>
+<label>Password
+<span class="pw"><input type="password" id="loginPw" name="password" autocomplete="current-password" required><button type="button" class="toggle" id="loginPwToggle" aria-label="Show or hide password">Show</button></span></label>
+<button>Log in</button><p class="divider">New to FootRival? <a href="/register">Create an account</a></p></form></section></div>
+<script>
+(function () {
+  const input = document.getElementById('loginId');
+  const list = document.getElementById('recentLogins');
+  const chips = document.getElementById('recentChips');
+  let recent = [];
+  try { recent = JSON.parse(localStorage.getItem('fr_recent') || '[]'); } catch (e) {}
+  recent.forEach(v => {
+    const o = document.createElement('option'); o.value = v; list.appendChild(o);
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = v;
+    b.addEventListener('click', () => { input.value = v; document.getElementById('loginPw').focus(); });
+    chips.appendChild(b);
+  });
+  if (recent.length) chips.hidden = false;
+  const pw = document.getElementById('loginPw'), t = document.getElementById('loginPwToggle');
+  t.addEventListener('click', () => { const show = pw.type === 'password'; pw.type = show ? 'text' : 'password'; t.textContent = show ? 'Hide' : 'Show'; });
+})();
+</script>
+<%- include('partials/foot') %>

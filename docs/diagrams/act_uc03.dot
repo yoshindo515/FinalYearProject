@@ -1,0 +1,41 @@
+digraph G{rankdir=TB;nodesep=0.35;ranksep=0.35;newrank=true;fontname="Helvetica";
+node[fontname="Helvetica",fontsize=10,penwidth=1.8];edge[fontname="Helvetica",fontsize=9,fontcolor="#1F4E9E",penwidth=1.2];
+subgraph cluster_0{label=<<B>Player</B>>;labelloc=t;fontsize=11;color=black;penwidth=1.5;margin=16;
+s[shape=circle,style=filled,fillcolor=black,label="",width=0.3,fixedsize=true];
+a1[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Select Pay, show total amount<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-PAY-01]</FONT>>];
+a2[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Send payment request<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-PAY-01]</FONT>>];
+a3[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Complete payment<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-PAY-01]</FONT>>];
+d1[shape=diamond,style=filled,fillcolor="#5AC8FA",label=<>,width=0.35,height=0.35,fixedsize=true,xlabel=<Paid within 30 min<BR/>of approval?<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-PAY-01]</FONT>>,fontsize=9];
+x1[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Release slot, set Expired,<BR/>notify player<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-PAY-01, FR-NOTI-01]</FONT>>];
+d2[shape=diamond,style=filled,fillcolor="#5AC8FA",label=<>,width=0.35,height=0.35,fixedsize=true,xlabel=<Payment successful?<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-PAY-01]</FONT>>,fontsize=9];
+x2[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Show error, booking<BR/>stays Approved<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-PAY-01]</FONT>>];
+d3[shape=diamond,style=filled,fillcolor="#5AC8FA",label=<>,width=0.35,height=0.35,fixedsize=true,xlabel=<Retry?>,fontsize=9];
+a4[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Save payment with commission,<BR/>set booking Confirmed<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-PAY-01]</FONT>>];
+a5[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Notify player and providers<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-NOTI-01]</FONT>>];
+a6[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Send reminder 24 h<BR/>before the match<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-NOTI-01]</FONT>>];
+e[shape=doublecircle,style=filled,fillcolor=black,color=black,label="",width=0.22,fixedsize=true,penwidth=1.5];
+e2[shape=doublecircle,style=filled,fillcolor=black,color=black,label="",width=0.22,fixedsize=true,penwidth=1.5];
+e3[shape=doublecircle,style=filled,fillcolor=black,color=black,label="",width=0.22,fixedsize=true,penwidth=1.5];
+}
+subgraph cluster_1{label=<<B>Payment Gateway</B>>;labelloc=t;fontsize=11;color=black;penwidth=1.5;margin=16;
+g1[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Show payment page<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-PAY-01]</FONT>>];
+g2[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Process payment,<BR/>return the result<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-PAY-01]</FONT>>];
+}
+s->a1[label=""];
+a1->a2[label=""];
+a2->g1[label=""];
+g1->a3[label=""];
+a3->g2[label=""];
+g2->d1[label=""];
+d1->x1[label="[No]"];
+x1->e2[label=""];
+d1->d2[label="[Yes]"];
+d2->x2[label="[No]"];
+x2->d3[label=""];
+d3->a1[label="[Yes]"];
+d3->e3[label="[No]"];
+d2->a4[label="[Yes]"];
+a4->a5[label=""];
+a5->a6[label=""];
+a6->e[label=""];
+}

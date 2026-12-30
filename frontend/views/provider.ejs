@@ -1,0 +1,31 @@
+<%- include('partials/head', {title:'My service'}) %>
+<div class="pagehead"><div><h1>My service</h1><p class="muted" style="margin:0">Manage your listings, availability and prices.</p></div></div>
+<%- include('partials/errors') %>
+<% const nSlots = listings.reduce((n,l)=>n+l.slots.length,0), nFree = listings.reduce((n,l)=>n+l.slots.filter(s=>s.status==='Free').length,0); %>
+<div class="stats"><div class="stat"><b><%= listings.length %></b><span>Listings</span></div><div class="stat"><b><%= nSlots %></b><span>Time slots</span></div><div class="stat"><b><%= nFree %></b><span>Free slots</span></div></div>
+<section class="card"><details <%= listings.length ? '' : 'open' %> style="border:0;margin:0;padding:0"><summary>➕ Add a listing</summary>
+<form method="post" action="/listings" class="stack" style="margin-top:10px" novalidate><div class="grid">
+<label>Name<input name="title" placeholder="e.g. Padang A, 7-a-side"></label><label>Location<input name="location" placeholder="e.g. Kuala Terengganu"></label>
+<label>Price (RM)<small>Per slot, must be above 0</small><input type="number" step="0.01" min="0" name="price"></label></div>
+<label>Description <small>(optional)</small><input name="description" placeholder="Surface, size, facilities"></label><div><button>Add listing</button></div></form></details></section>
+<% if (!listings.length) { %><div class="card empty"><span class="big">🗂️</span><h2>No listing yet</h2><p>Add your first listing above, then add time slots so players can find you.</p></div><% } %>
+<% listings.forEach(l => { %><article class="card listing">
+<div class="head"><div><h2><%= (TYPES[l.type]||['',''])[1] %> <%= l.title %></h2><div class="meta"><span class="chip"><%= (TYPES[l.type]||[l.type])[0] %></span><span>📍 <%= l.location %></span><% if (l.description) { %><span>· <%= l.description %></span><% } %></div></div>
+<div style="text-align:right"><div class="price"><%= rm(l.price) %></div><small class="muted">default price per slot</small></div></div>
+<h3 style="margin-top:16px">Availability</h3>
+<% if (!l.slots.length) { %><p class="muted" style="margin:4px 0 8px">No time slot yet. Add one below.</p><% } else { %>
+<table class="stk"><thead><tr><th>Date</th><th>Time</th><th>Price</th><th>Status</th><th></th></tr></thead><tbody>
+<% l.slots.slice().sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).forEach(s => { %><tr><td><%= fmtDate(s.date) %></td><td><%= s.start %> – <%= s.end %></td><td><%= rm(s.price) %></td><td><span class="chip <%= s.status==='Free'?'free':'held' %>"><%= s.status %></span></td>
+<td><form method="post" action="/slots/<%= s.id %>/delete"><button class="danger small" aria-label="Remove slot <%= s.date %> <%= s.start %>">Remove</button></form></td></tr><% }) %></tbody></table><% } %>
+<form method="post" action="/slots" class="grid" style="margin-top:12px;padding-top:14px;border-top:1px dashed var(--line)" novalidate><input type="hidden" name="listingId" value="<%= l.id %>">
+<label>Date<input type="date" name="date"></label><label>Start<input type="time" name="start"></label><label>End<input type="time" name="end"></label>
+<label>Price <small>(optional)</small><input type="number" step="0.01" min="0" name="price" placeholder="<%= l.price %>"></label><button>Add slot</button></form>
+<details><summary>Edit or remove this listing</summary>
+<form method="post" action="/listings" class="stack" style="margin-top:10px" novalidate><input type="hidden" name="id" value="<%= l.id %>"><div class="grid">
+<label>Name<input name="title" value="<%= l.title %>"></label><label>Location<input name="location" value="<%= l.location %>"></label>
+<label>Price (RM)<input type="number" step="0.01" min="0" name="price" value="<%= l.price %>"></label></div>
+<label>Description<input name="description" value="<%= l.description %>"></label>
+<div class="row"><button>Save changes</button></div></form>
+<form method="post" action="/listings/<%= l.id %>/delete" onsubmit="return confirm('Remove this listing and all its slots?')" style="margin-top:10px"><button class="danger">Remove listing</button></form></details>
+</article><% }) %>
+<%- include('partials/foot') %>

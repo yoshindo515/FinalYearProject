@@ -1,0 +1,43 @@
+digraph G{rankdir=TB;nodesep=0.35;ranksep=0.35;newrank=true;fontname="Helvetica";
+node[fontname="Helvetica",fontsize=10,penwidth=1.8];edge[fontname="Helvetica",fontsize=9,fontcolor="#1F4E9E",penwidth=1.2];
+subgraph cluster_0{label=<<B>Player (Team A)</B>>;labelloc=t;fontsize=11;color=black;penwidth=1.5;margin=16;
+s[shape=circle,style=filled,fillcolor=black,label="",width=0.3,fixedsize=true];
+a1[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Create a team or join a team<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-OPP-01]</FONT>>];
+d1[shape=diamond,style=filled,fillcolor="#5AC8FA",label=<>,width=0.35,height=0.35,fixedsize=true,xlabel=<Team name valid and<BR/>team exists?<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-OPP-01]</FONT>>,fontsize=9];
+a2[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Browse open match requests of<BR/>other teams<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-OPP-03]</FONT>>];
+a2b[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Match by location, time and skill level,<BR/>list from the closest match<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-OPP-03, FR-OPP-04]</FONT>>];
+d2[shape=diamond,style=filled,fillcolor="#5AC8FA",label=<>,width=0.35,height=0.35,fixedsize=true,xlabel=<Suitable request found?<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-OPP-03, FR-OPP-04]</FONT>>,fontsize=9];
+a3[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Enter own match request:<BR/>date, time, location, skill level<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-OPP-02]</FONT>>];
+d3[shape=diamond,style=filled,fillcolor="#5AC8FA",label=<>,width=0.35,height=0.35,fixedsize=true,xlabel=<Input complete and<BR/>date not in the past?<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-OPP-02]</FONT>>,fontsize=9];
+a3s[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Save request as Open<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-OPP-02]</FONT>>];
+a4[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Select a request and accept<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-OPP-05]</FONT>>];
+d4[shape=diamond,style=filled,fillcolor="#5AC8FA",label=<>,width=0.35,height=0.35,fixedsize=true,xlabel=<Still Open and not<BR/>own team?<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-OPP-05]</FONT>>,fontsize=9];
+x4[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Reject acceptance<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-OPP-05]</FONT>>];
+a5[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Set request Matched,<BR/>notify both teams<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-OPP-05, FR-NOTI-01]</FONT>>];
+e[shape=doublecircle,style=filled,fillcolor=black,color=black,label="",width=0.22,fixedsize=true,penwidth=1.5];
+e2[shape=doublecircle,style=filled,fillcolor=black,color=black,label="",width=0.22,fixedsize=true,penwidth=1.5];
+}
+subgraph cluster_1{label=<<B>Team B (opponent)</B>>;labelloc=t;fontsize=11;color=black;penwidth=1.5;margin=16;
+b1[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Receive notification:<BR/>opponent found<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-OPP-05, FR-NOTI-01]</FONT>>];
+e3[shape=doublecircle,style=filled,fillcolor=black,color=black,label="",width=0.22,fixedsize=true,penwidth=1.5];
+}
+s->a1[label=""];
+a1->d1[label=""];
+d1->a1[label="[No, show reason]"];
+d1->a2[label="[Yes]"];
+a2->a2b[label=""];
+a2b->d2[label=""];
+d2->a3[label="[No]"];
+a3->d3[label=""];
+d3->a3[label="[No, show reason]"];
+d3->a3s[label="[Yes]"];
+a3s->e2[label=""];
+d2->a4[label="[Yes]"];
+a4->d4[label=""];
+d4->x4[label="[No]"];
+x4->a2[label=""];
+d4->a5[label="[Yes]"];
+a5->e[label=""];
+a5->b1[label=""];
+b1->e3[label=""];
+}

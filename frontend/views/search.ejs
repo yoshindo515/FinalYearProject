@@ -1,0 +1,31 @@
+<%- include('partials/head', { title: 'Search' }) %>
+<div class="pagehead"><div><h1>Search fields, referees and cameramen</h1><p class="muted" style="margin:0"><a href="/dashboard">← Back to booking</a></p></div></div>
+
+<section class="card">
+<form method="get" action="/search" class="stack">
+  <div class="grid">
+    <label>Type<select name="type"><option value="">All</option>
+      <% Object.entries(TYPES).forEach(([v, t]) => { %><option value="<%= v %>" <%= q.type === v ? 'selected' : '' %>><%= t[0] %></option><% }) %>
+    </select></label>
+    <label>Location<input name="location" value="<%= q.location || '' %>"></label>
+    <label>Date<input type="date" name="date" value="<%= q.date || '' %>"></label>
+    <label>From<input type="time" name="from" value="<%= q.from || '' %>"></label>
+    <label>To<input type="time" name="to" value="<%= q.to || '' %>"></label>
+    <label>Max price (RM)<input type="number" min="0" name="maxPrice" value="<%= q.maxPrice || '' %>"></label>
+  </div>
+  <div><button>Search</button></div>
+</form>
+</section>
+
+<% if (out) { %>
+  <% out.errors.forEach(e => { %><div class="alert err" role="alert"><%= e %></div><% }) %>
+  <% if (!out.errors.length && !out.results.length) { %><div class="card empty"><h2>No result matches</h2><p>Try changing the filters.</p></div><% } %>
+  <% out.results.forEach(({ listing, slots, provider }) => { %>
+    <article class="card listing">
+      <h2><%= (TYPES[listing.type] || ['', ''])[1] %> <%= listing.title %></h2>
+      <p class="muted">📍 <%= listing.location %><% if (provider) { %> · <%= provider.name %><% } %></p>
+      <ul><% slots.forEach(s => { %><li><%= fmtDate(s.date) %>, <%= s.start %> – <%= s.end %> · <%= rm(s.price) %></li><% }) %></ul>
+    </article>
+  <% }) %>
+<% } %>
+<%- include('partials/foot') %>

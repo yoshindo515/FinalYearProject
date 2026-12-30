@@ -1,0 +1,385 @@
+<%- include('partials/head', { title: 'Book 11-a-side Match' }) %>
+
+<style>
+  .slot-grid-2col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 14px 0;
+  }
+  @media (max-width: 560px) {
+    .slot-grid-2col {
+      grid-template-columns: 1fr;
+    }
+  }
+  .slot-box {
+    border: 1.5px solid #9e1b34;
+    border-radius: 10px;
+    background: #fff;
+    color: #9e1b34;
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: all 0.15s ease;
+  }
+  .slot-box:hover:not(:disabled) {
+    background: #fdf2f4;
+  }
+  .slot-box.selected {
+    background: #9e1b34;
+    color: #fff;
+    border-color: #9e1b34;
+  }
+  .slot-box:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    border-color: #ccc;
+    color: #777;
+  }
+  .slot-box .slot-time {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .slot-box .slot-price {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .slot-box .slot-avail {
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+</style>
+
+<div class="pagehead">
+  <div>
+    <h1>Book Your Match</h1>
+    <p class="muted" style="margin:0">Select any available date, pick your match time, then choose optional add-ons.</p>
+    <p style="margin:6px 0 0"><a href="/search">🔍 Search fields, referees and cameramen</a></p>
+  </div>
+</div>
+
+<!-- Single 11-a-side Field Card -->
+<article class="card" style="margin-bottom: 1rem;">
+  <div class="top" style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;">
+    <div>
+      <h2 style="margin:0 0 4px 0;">🏟️ <%= mainField.title %></h2>
+      <div class="by">
+        <span class="chip">11-a-side · Only Field Available</span>
+        📍 <%= mainField.location %>
+      </div>
+      <% if (mainField.description) { %>
+        <div class="muted" style="font-size:.9rem; margin-top:6px;"><%= mainField.description %></div>
+      <% } %>
+    </div>
+    <div style="text-align:right;">
+      <div class="price">from <%= rm(Math.min(...dailySlots.map(s => s.price))) %></div>
+      <div class="muted" style="font-size:.82rem;">2 turfs per slot</div>
+    </div>
+  </div>
+</article>
+
+<form method="post" action="/book" id="bookingForm">
+  <input type="hidden" name="slotCode" id="inputSlotCode" required>
+  <input type="hidden" name="date" id="inputDate" required>
+  <input type="hidden" name="timeRange" id="inputTimeRange" required>
+  <input type="hidden" name="refereeLabel" id="inputRefereeLabel">
+  <input type="hidden" name="cameramanLabel" id="inputCameramanLabel">
+  <input type="hidden" name="totalPrice" id="inputTotalPrice">
+
+  <!-- STEP 1: Choose Any Available Date -->
+  <section class="card" id="stepDateCard">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <button type="button" class="btn ghost" id="prevMonthBtn" style="padding:6px 12px;">&lt;</button>
+      <strong id="monthYearLabel" style="font-size:1.05rem;"></strong>
+      <button type="button" class="btn ghost" id="nextMonthBtn" style="padding:6px 12px;">&gt;</button>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(7, 1fr); text-align:center; font-size:.82rem; font-weight:600; color:#667; margin-bottom:6px;">
+      <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+    </div>
+    <div id="calendarDays" style="display:grid; grid-template-columns:repeat(7, 1fr); gap:6px;"></div>
+
+    <p class="muted" style="font-size:.82rem; margin:12px 0 0 0;">
+      All highlighted dates are open for 11-a-side booking. Click a date to view available times.
+    </p>
+  </section>
+
+  <!-- STEP 2: 2-Column Time Slots for Selected Date -->
+  <section class="card" id="stepTimeCard" style="display:none; margin-top:1rem;">
+    <h2 style="margin-top:0;">Available Times on <span id="chosenDateHeading" style="color:#15653a;"></span></h2>
+    <div id="timeSlotList" class="slot-grid-2col"></div>
+
+    <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+      <button type="button" class="btn" id="nextToAddonsBtn" disabled style="opacity:.5;">
+        Next: Choose Add-ons &rarr;
+      </button>
+    </div>
+  </section>
+
+  <!-- STEP 3: Choose Add-ons (Referee & Cameraman) -->
+  <section class="card" id="stepAddonsCard" style="display:none; margin-top:1rem;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <h2 style="margin:0;">Choose Optional Add-ons</h2>
+      <button type="button" class="btn ghost" id="backToScheduleBtn" style="padding:6px 12px;">
+        &larr; Change Date / Time
+      </button>
+    </div>
+
+    <div id="selectedSlotBanner" style="background:#eef7f1; border:1px solid #cbe4d3; padding:10px 14px; border-radius:8px; margin-bottom:16px; font-weight:600; color:#15653a;"></div>
+
+    <div style="margin-bottom:16px;">
+      <h3 style="margin:0 0 8px 0; font-size:1rem;">🧑‍⚖️ Referee Add-on</h3>
+      <div id="refereeOptions" style="display:grid; gap:8px;"></div>
+    </div>
+
+    <div style="margin-bottom:16px;">
+      <h3 style="margin:0 0 8px 0; font-size:1rem;">🎥 Cameraman Add-on</h3>
+      <div id="cameramanOptions" style="display:grid; gap:8px;"></div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid #e5e7eb; margin-bottom:14px;">
+      <span style="font-weight:600; font-size:1.05rem;">Total Match Cost</span>
+      <span id="totalCostLabel" style="font-weight:700; font-size:1.25rem; color:#15653a;">RM 0.00</span>
+    </div>
+
+    <button type="submit" class="btn" style="width:100%;">Confirm Booking</button>
+  </section>
+</form>
+
+<div
+  id="bookingData"
+  data-slots="<%= JSON.stringify(dailySlots || []) %>"
+  data-booked="<%= JSON.stringify(bookedCounts || {}) %>"
+  data-referees="<%= JSON.stringify(referees || []) %>"
+  data-cameramen="<%= JSON.stringify(cameramen || []) %>"
+  hidden
+></div>
+
+<script>
+  const bookingDataEl = document.getElementById('bookingData');
+  const DAILY_SLOTS = JSON.parse(bookingDataEl.dataset.slots || '[]');
+  const BOOKED_COUNTS = JSON.parse(bookingDataEl.dataset.booked || '{}');
+  const REFEREES = JSON.parse(bookingDataEl.dataset.referees || '[]');
+  const CAMERAMEN = JSON.parse(bookingDataEl.dataset.cameramen || '[]');
+
+  const calendarDays = document.getElementById('calendarDays');
+  const monthYearLabel = document.getElementById('monthYearLabel');
+  const stepDateCard = document.getElementById('stepDateCard');
+  const stepTimeCard = document.getElementById('stepTimeCard');
+  const stepAddonsCard = document.getElementById('stepAddonsCard');
+  const timeSlotList = document.getElementById('timeSlotList');
+  const nextToAddonsBtn = document.getElementById('nextToAddonsBtn');
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  let viewDate = new Date(today.getFullYear(), today.getMonth(), 1);
+  let selectedDate = '';
+  let selectedSlot = null;
+  let selectedRef = { label: '', price: 0 };
+  let selectedCam = { label: '', price: 0 };
+
+  function formatDisplayDate(iso) {
+    const d = new Date(iso.slice(0, 10) + 'T00:00:00');
+    return isNaN(d.getTime())
+      ? iso
+      : d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  function renderCalendar() {
+    calendarDays.innerHTML = '';
+    const year = viewDate.getFullYear();
+    const month = viewDate.getMonth();
+    monthYearLabel.textContent = viewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+    const firstWeekday = new Date(year, month, 1).getDay();
+    const totalDays = new Date(year, month + 1, 0).getDate();
+
+    for (let i = 0; i < firstWeekday; i++) {
+      calendarDays.appendChild(document.createElement('div'));
+    }
+
+    for (let day = 1; day <= totalDays; day++) {
+      const cellDate = new Date(year, month, day);
+      const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const isPast = cellDate < today;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.style.cssText = 'padding:10px 4px; border-radius:8px; border:1px solid #d5dfd9; font-weight:600; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:44px;';
+
+      if (isPast) {
+        btn.disabled = true;
+        btn.style.background = '#f5f5f5';
+        btn.style.color = '#aaa';
+        btn.style.cursor = 'not-allowed';
+      } else if (iso === selectedDate) {
+        btn.style.background = '#15653a';
+        btn.style.color = '#fff';
+        btn.style.borderColor = '#15653a';
+        btn.style.cursor = 'pointer';
+      } else {
+        btn.style.background = '#eef7f1';
+        btn.style.color = '#15653a';
+        btn.style.borderColor = '#9ecbb0';
+        btn.style.cursor = 'pointer';
+      }
+
+      btn.textContent = String(day).padStart(2, '0');
+      if (!isPast) {
+        btn.addEventListener('click', () => onSelectDate(iso));
+      }
+      calendarDays.appendChild(btn);
+    }
+  }
+
+  function onSelectDate(iso) {
+    selectedDate = iso;
+    selectedSlot = null;
+    nextToAddonsBtn.disabled = true;
+    nextToAddonsBtn.style.opacity = '.5';
+
+    document.getElementById('chosenDateHeading').textContent = formatDisplayDate(iso);
+    renderCalendar();
+    renderTimeSlots(iso);
+
+    stepTimeCard.style.display = 'block';
+    stepAddonsCard.style.display = 'none';
+    stepTimeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function renderTimeSlots(iso) {
+    timeSlotList.innerHTML = '';
+
+    DAILY_SLOTS.forEach(slot => {
+      const booked = BOOKED_COUNTS[`${iso}|${slot.code}`] || 0;
+      const remaining = Math.max(0, slot.totalTurfs - booked);
+
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'slot-box';
+      card.disabled = remaining === 0;
+      card.innerHTML = `
+        <div class="slot-time">${slot.timeRange}</div>
+        <div class="slot-price">RM ${Number(slot.price).toFixed(2)}</div>
+        <div class="slot-avail">${remaining} turf available</div>
+      `;
+
+      card.addEventListener('click', () => {
+        Array.from(timeSlotList.children).forEach(el => el.classList.remove('selected'));
+        card.classList.add('selected');
+
+        selectedSlot = slot;
+        document.getElementById('inputSlotCode').value = slot.code;
+        document.getElementById('inputDate').value = iso;
+        document.getElementById('inputTimeRange').value = slot.timeRange;
+
+        nextToAddonsBtn.disabled = false;
+        nextToAddonsBtn.style.opacity = '1';
+      });
+
+      timeSlotList.appendChild(card);
+    });
+  }
+
+  function buildAddonChoices(containerId, items, fallbackOption, groupName, onChange) {
+    const box = document.getElementById(containerId);
+    box.innerHTML = '';
+
+    const choices = [{ label: 'None', desc: 'Skip this add-on', price: 0 }];
+    if (items.length) {
+      items.forEach(item => {
+        const matchingSlot = item.slots.find(s => s.date === selectedDate) || item.slots[0];
+        const price = matchingSlot ? Number(matchingSlot.price) : fallbackOption.price;
+        choices.push({
+          label: item.title,
+          desc: item.location + (item.description ? ` · ${item.description}` : ''),
+          price
+        });
+      });
+    } else {
+      choices.push(fallbackOption);
+    }
+
+    choices.forEach((choice, idx) => {
+      const row = document.createElement('label');
+      row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border:1px solid #d5dfd9; border-radius:8px; cursor:pointer; gap:10px;';
+      row.innerHTML = `
+        <div style="display:flex; align-items:center; gap:10px;">
+          <input type="radio" name="${groupName}" ${idx === 0 ? 'checked' : ''}>
+          <div>
+            <strong>${choice.label}</strong>
+            <div class="muted" style="font-size:.82rem;">${choice.desc}</div>
+          </div>
+        </div>
+        <span style="font-weight:700; color:#15653a; white-space:nowrap;">
+          ${choice.price > 0 ? '+ RM ' + choice.price.toFixed(2) : 'RM 0.00'}
+        </span>
+      `;
+      row.querySelector('input').addEventListener('change', () => onChange(choice));
+      box.appendChild(row);
+    });
+
+    onChange(choices[0]);
+  }
+
+  function recalculateTotal() {
+    if (!selectedSlot) return;
+    const total = Number(selectedSlot.price) + selectedRef.price + selectedCam.price;
+    document.getElementById('totalCostLabel').textContent = `RM ${total.toFixed(2)}`;
+    document.getElementById('inputTotalPrice').value = total.toFixed(2);
+    document.getElementById('inputRefereeLabel').value = selectedRef.price > 0 ? `${selectedRef.label} (RM ${selectedRef.price.toFixed(2)})` : '';
+    document.getElementById('inputCameramanLabel').value = selectedCam.price > 0 ? `${selectedCam.label} (RM ${selectedCam.price.toFixed(2)})` : '';
+  }
+
+  nextToAddonsBtn.addEventListener('click', () => {
+    if (!selectedSlot) return;
+    stepDateCard.style.display = 'none';
+    stepTimeCard.style.display = 'none';
+    stepAddonsCard.style.display = 'block';
+
+    document.getElementById('selectedSlotBanner').textContent =
+      `${formatDisplayDate(selectedDate)} · ${selectedSlot.timeRange} (11-a-side Field: RM ${Number(selectedSlot.price).toFixed(2)})`;
+
+    buildAddonChoices(
+      'refereeOptions',
+      REFEREES,
+      { label: 'Certified Match Referee', desc: 'On-field officiating for your 11-a-side match', price: 80 },
+      'refereeChoice',
+      choice => { selectedRef = choice; recalculateTotal(); }
+    );
+
+    buildAddonChoices(
+      'cameramanOptions',
+      CAMERAMEN,
+      { label: 'Match Cameraman', desc: 'Full match photos & highlight video coverage', price: 150 },
+      'cameramanChoice',
+      choice => { selectedCam = choice; recalculateTotal(); }
+    );
+  });
+
+  document.getElementById('backToScheduleBtn').addEventListener('click', () => {
+    stepAddonsCard.style.display = 'none';
+    stepDateCard.style.display = 'block';
+    stepTimeCard.style.display = 'block';
+  });
+
+  document.getElementById('prevMonthBtn').addEventListener('click', () => {
+    viewDate.setMonth(viewDate.getMonth() - 1);
+    renderCalendar();
+  });
+
+  document.getElementById('nextMonthBtn').addEventListener('click', () => {
+    viewDate.setMonth(viewDate.getMonth() + 1);
+    renderCalendar();
+  });
+
+  renderCalendar();
+</script>
+
+<%- include('partials/foot') %>

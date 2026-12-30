@@ -1,0 +1,42 @@
+digraph G{rankdir=TB;nodesep=0.35;ranksep=0.35;newrank=true;fontname="Helvetica";
+node[fontname="Helvetica",fontsize=10,penwidth=1.8];edge[fontname="Helvetica",fontsize=9,fontcolor="#1F4E9E",penwidth=1.2];
+subgraph cluster_0{label=<<B>Player</B>>;labelloc=t;fontsize=11;color=black;penwidth=1.5;margin=16;
+s[shape=circle,style=filled,fillcolor=black,label="",width=0.3,fixedsize=true];
+a1[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Select a booking<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-REV-01]</FONT>>];
+d1[shape=diamond,style=filled,fillcolor="#5AC8FA",label=<>,width=0.35,height=0.35,fixedsize=true,xlabel=<Booking Completed?<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-REV-01]</FONT>>,fontsize=9];
+x1[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Refuse rating<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-REV-01]</FONT>>];
+a2[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Show field, referee and cameraman<BR/>that can be rated<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-REV-01]</FONT>>];
+a3[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Enter rating 1 to 5 and optional comment<BR/>(300 characters) for each service<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-REV-01]</FONT>>];
+d2[shape=diamond,style=filled,fillcolor="#5AC8FA",label=<>,width=0.35,height=0.35,fixedsize=true,xlabel=<Already reviewed for<BR/>this booking?<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-REV-01]</FONT>>,fontsize=9];
+x2[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Reject second review<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-REV-01]</FONT>>];
+a4[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Save review<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-REV-01]</FONT>>];
+e[shape=doublecircle,style=filled,fillcolor=black,color=black,label="",width=0.22,fixedsize=true,penwidth=1.5];
+e2[shape=doublecircle,style=filled,fillcolor=black,color=black,label="",width=0.22,fixedsize=true,penwidth=1.5];
+e3[shape=doublecircle,style=filled,fillcolor=black,color=black,label="",width=0.22,fixedsize=true,penwidth=1.5];
+}
+subgraph cluster_1{label=<<B>Service Provider (Field Owner, Referee, Cameraman)</B>>;labelloc=t;fontsize=11;color=black;penwidth=1.5;margin=16;
+s2[shape=circle,style=filled,fillcolor=black,label="",width=0.3,fixedsize=true];
+a5[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Open ratings page<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-REV-02]</FONT>>];
+d4[shape=diamond,style=filled,fillcolor="#5AC8FA",label=<>,width=0.35,height=0.35,fixedsize=true,xlabel=<Any review yet?<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-REV-02]</FONT>>,fontsize=9];
+x4[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Show no-rating message<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-REV-02]</FONT>>];
+a6[shape=box,style="rounded,filled",fillcolor="#5AC8FA",label=<Show average rating and<BR/>own reviews only<BR/><FONT POINT-SIZE="8" COLOR="#333333">[FR-REV-02]</FONT>>];
+f[shape=doublecircle,style=filled,fillcolor=black,color=black,label="",width=0.22,fixedsize=true,penwidth=1.5];
+}
+s->a1[label=""];
+a1->d1[label=""];
+d1->x1[label="[No]"];
+x1->e2[label=""];
+d1->a2[label="[Yes]"];
+a2->a3[label=""];
+a3->d2[label=""];
+d2->x2[label="[Yes]"];
+x2->e3[label=""];
+d2->a4[label="[No]"];
+a4->e[label=""];
+s2->a5[label=""];
+a5->d4[label=""];
+d4->x4[label="[No]"];
+d4->a6[label="[Yes]"];
+x4->f[label=""];
+a6->f[label=""];
+}
