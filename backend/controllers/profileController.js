@@ -11,7 +11,8 @@ exports.update = (req, res) => {
     const p = { ...users.findById(req.session.user.id), ...req.body, phone: req.body.mobile };
     return res.status(400).render('profile', { errors: r.errors, p });
   }
-  req.session.user.name = r.user.name;
+  req.session.user.name = r.user.username;
+  req.session.user.username = r.user.username;
   flash(req, 'ok', 'Profile updated.');
   res.redirect('/profile');
 };

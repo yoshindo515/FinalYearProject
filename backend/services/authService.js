@@ -33,9 +33,6 @@ function checkUsername(username, selfId) {
 // FR-01: email OR mobile number (separate sign-up), username, strong password, role, date of birth.
 function register(body) {
   const errors = [];
-  const firstName = (body.firstName || '').trim();
-  const surname = (body.surname || '').trim();
-  const name = [firstName, surname].filter(Boolean).join(' ');
   const username = (body.username || '').trim();
   const role = body.role || 'player';
   const gender = body.gender;
@@ -46,7 +43,6 @@ function register(body) {
   const method = body.method === 'email' ? 'email' : 'mobile';
 
   if (!ROLES[role]) errors.push('Select a role.');
-  if (!firstName || !surname) errors.push('First name and surname are required.');
   if (!isDate(dob) || dob > today()) errors.push('Please select a valid date of birth.');
   if (!gender) errors.push('Please select your gender.');
   const uErr = checkUsername(username, null);
@@ -61,7 +57,7 @@ function register(body) {
   if (errors.length) return { errors };
 
   const user = users.create({
-    role, name, username, email: c.email, phone: c.phone, dob, gender,
+    role, name: username, username, email: c.email, phone: c.phone, dob, gender,
     passwordHash: bcrypt.hashSync(body.password, 10), status: 'Active'
   });
   return { user };
@@ -79,12 +75,10 @@ function updateProfile(userId, body) {
   const user = users.findById(userId);
   if (!user) return { errors: ['Account not found.'] };
   const errors = [];
-  const name = (body.name || '').trim();
   const username = (body.username || '').trim();
   const email = (body.email || '').trim().toLowerCase();
   const phone = (body.mobile || '').trim();
 
-  if (!name) errors.push('Name is required.');
   const uErr = checkUsername(username, user.id);
   if (uErr) errors.push(uErr);
   if (!email && !phone) errors.push('Keep at least one of email or mobile number.');
@@ -95,7 +89,7 @@ function updateProfile(userId, body) {
   const po = phone && users.findByPhone(phone);
   if (po && po.id !== user.id) errors.push('This mobile number is already registered.');
 
-  const changes = { name, username, email, phone, gender: body.gender || user.gender };
+  const changes = { name: username, username, email, phone, gender: body.gender || user.gender };
   if (body.newPassword) {
     if (!bcrypt.compareSync(body.currentPassword || '', user.passwordHash)) errors.push('Current password is incorrect.');
     if (!STRONG.test(body.newPassword)) errors.push(PASSWORD_MSG);
