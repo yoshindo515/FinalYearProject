@@ -1,9 +1,0 @@
-[33m276b442[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;33mtag: [m[1;33mv100[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m feat: 100% submission - merge name into username, final prototype
- frontend/views/register.ejs | 30 [32m+++++[m[31m-------------------------[m
- 1 file changed, 5 insertions(+), 25 deletions(-)
-[33mca563f6[m[33m ([m[1;33mtag: [m[1;33mv65[m[33m)[m docs: update README for 65% submission
- frontend/views/search.ejs | 2 [32m+[m[31m-[m
- 1 file changed, 1 insertion(+), 1 deletion(-)
-[33mbed81e2[m docs: update README for 65% submission
- README.md | 2 [32m+[m[31m-[m
- 1 file changed, 1 insertion(+), 1 deletion(-)
