@@ -122,26 +122,10 @@
       <% }) %>
     </div>
 
-    <!-- Name: First name & Surname -->
-    <span class="reg-label">Name</span>
-    <div class="reg-row-2">
-      <input
-        type="text"
-        name="firstName"
-        class="reg-input"
-        placeholder="First name"
-        value="<%= f.firstName || '' %>"
-        required
-      >
-      <input
-        type="text"
-        name="surname"
-        class="reg-input"
-        placeholder="Surname"
-        value="<%= f.surname || '' %>"
-        required
-      >
-    </div>
+<!-- Username (can be used to log in) -->
+    <span class="reg-label">Username</span>
+    <input type="text" name="username" class="reg-input" placeholder="e.g. dini_99" value="<%= f.username || '' %>" autocomplete="username" required>
+    <small class="muted" style="display:block; margin-top:6px; font-size:0.82rem;">3 to 20 characters: letters, numbers, dot or underscore. You can log in with it.</small>
 
     <!-- Date of birth: Day / Month / Year -->
     <span class="reg-label">Date of birth</span>
@@ -177,11 +161,7 @@
       <option value="Prefer not to say" <%= f.gender === 'Prefer not to say' ? 'selected' : '' %>>Prefer not to say</option>
     </select>
 
-    <!-- Username (can be used to log in) -->
-    <span class="reg-label">Username</span>
-    <input type="text" name="username" class="reg-input" placeholder="e.g. dini_99" value="<%= f.username || '' %>" autocomplete="username" required>
-    <small class="muted" style="display:block; margin-top:6px; font-size:0.82rem;">3 to 20 characters: letters, numbers, dot or underscore. You can log in with it.</small>
-
+    
     <!-- Sign up with mobile number OR email (separate) -->
     <span class="reg-label">Sign up with</span>
     <div class="role-grid" style="grid-template-columns:1fr 1fr;">
