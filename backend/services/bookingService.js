@@ -40,17 +40,20 @@ function addon(type, label, date) {
   const fallback = type === 'referee' ? { title: 'Certified Match Referee', price: 80 } : { title: 'Match Cameraman', price: 150 };
   const title = String(label).replace(/ \(RM [\d.]+\)$/, '');
   const items = listings.byType(type);
-  let price;
+  let price, reserve = null;
   if (!items.length) { if (title === fallback.title) price = fallback.price; }
   else {
     const item = items.find(l => l.title === title);
     if (item) {
       const itemSlots = slots.byListing(item.id);
-      const slot = itemSlots.find(s => s.date === date) || itemSlots[0];
+      const exact = itemSlots.find(s => s.date === date);
+      if (exact && exact.status !== 'Free') return null; // Booked or Blocked: not available
+      const slot = exact || itemSlots[0];
       price = slot ? Number(slot.price) : fallback.price;
+      reserve = exact || null;
     }
   }
-  return price === undefined ? null : { label: `${title} (RM ${price.toFixed(2)})`, price };
+  return price === undefined ? null : { label: `${title} (RM ${price.toFixed(2)})`, price, reserve };
 }
 
 // Returns { error } or { message }.
@@ -70,6 +73,9 @@ function createBooking(user, body) {
   const cameraman = addon('cameraman', body.cameramanLabel, date);
   if (!referee || !cameraman) return { error: 'Selected add-on is not available.' };
   const total = slotMeta.price + referee.price + cameraman.price;
+
+  // A reserved add-on slot becomes Booked, so it leaves the search and cannot be edited or removed.
+  [referee, cameraman].forEach(a => { if (a.reserve) slots.update(a.reserve, { status: 'Booked' }); });
 
   bookings.create({
     id: Date.now(),

@@ -14,6 +14,7 @@ module.exports = {
       (u.phone && u.phone === value) ||
       (u.username && lower(u.username) === lower(value)));
   },
+  all: () => db.users,
   findById: userId => db.users.find(u => u.id === userId),
   create(data) {
     const user = { id: id(), ...data };

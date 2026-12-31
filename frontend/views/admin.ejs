@@ -1,0 +1,18 @@
+<%- include('partials/head', {title:'System Owner'}) %>
+<div class="pagehead"><div><h1>System Owner dashboard</h1><p class="muted" style="margin:0">Overview of users, listings and bookings.</p></div></div>
+<div class="stats">
+<div class="stat"><b><%= s.totalUsers %></b><span>Users</span></div>
+<div class="stat"><b><%= s.totalListings %></b><span>Listings</span></div>
+<div class="stat"><b><%= s.freeSlots %></b><span>Free slots</span></div>
+<div class="stat"><b><%= s.bookedSlots %></b><span>Booked slots</span></div>
+<div class="stat"><b><%= s.totalBookings %></b><span>Bookings</span></div>
+</div>
+<section class="card"><h2>Users by role</h2>
+<table class="stk"><thead><tr><th>Role</th><th>Users</th></tr></thead><tbody>
+<% Object.keys(ROLES).forEach(r => { %><tr><td><%= ROLES[r] %></td><td><%= s.byRole[r] %></td></tr><% }) %>
+</tbody></table></section>
+<section class="card"><h2>All users</h2>
+<table class="stk"><thead><tr><th>Username</th><th>Role</th><th>Email</th><th>Mobile</th><th>Status</th></tr></thead><tbody>
+<% s.users.forEach(u => { %><tr><td><%= u.username %></td><td><%= ROLES[u.role] %></td><td><%= u.email || '-' %></td><td><%= u.phone || '-' %></td><td><%= u.status %></td></tr><% }) %>
+</tbody></table></section>
+<%- include('partials/foot') %>

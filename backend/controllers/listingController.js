@@ -1,4 +1,4 @@
-// UC-02 / FR-SVC-01..03
+// FR-05 to FR-07
 const listingService = require('../services/listingService');
 const { flash } = require('../middleware/locals');
 
@@ -23,6 +23,13 @@ exports.addSlot = (req, res) => {
   const e = listingService.addSlot(req.session.user, req.body);
   if (e.length) return back(req, res, e);
   flash(req, 'ok', 'Time slot saved.');
+  res.redirect('/dashboard');
+};
+
+exports.updateSlot = (req, res) => {
+  const e = listingService.updateSlot(req.session.user, Number(req.params.id), req.body);
+  if (e.length) return back(req, res, e);
+  flash(req, 'ok', 'Time slot updated.');
   res.redirect('/dashboard');
 };
 

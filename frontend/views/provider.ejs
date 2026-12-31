@@ -16,10 +16,18 @@
 <% if (!l.slots.length) { %><p class="muted" style="margin:4px 0 8px">No time slot yet. Add one below.</p><% } else { %>
 <table class="stk"><thead><tr><th>Date</th><th>Time</th><th>Price</th><th>Status</th><th></th></tr></thead><tbody>
 <% l.slots.slice().sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).forEach(s => { %><tr><td><%= fmtDate(s.date) %></td><td><%= s.start %> – <%= s.end %></td><td><%= rm(s.price) %></td><td><span class="chip <%= s.status==='Free'?'free':'held' %>"><%= s.status %></span></td>
-<td><form method="post" action="/slots/<%= s.id %>/delete"><button class="danger small" aria-label="Remove slot <%= s.date %> <%= s.start %>">Remove</button></form></td></tr><% }) %></tbody></table><% } %>
+<td><% if (s.status === 'Booked') { %><small class="muted">Booked (locked)</small><% } else { %>
+<details><summary>Edit</summary>
+<form method="post" action="/slots/<%= s.id %>/update" class="grid" style="margin-top:8px" novalidate>
+<label>Date<input type="date" name="date" value="<%= s.date %>"></label><label>Start<input type="time" name="start" value="<%= s.start %>"></label><label>End<input type="time" name="end" value="<%= s.end %>"></label>
+<label>Price<input type="number" step="0.01" min="0" name="price" value="<%= s.price %>"></label>
+<label>Status<select name="status"><option <%= s.status === 'Free' ? 'selected' : '' %>>Free</option><option <%= s.status === 'Blocked' ? 'selected' : '' %>>Blocked</option></select></label>
+<button>Save slot</button></form></details>
+<form method="post" action="/slots/<%= s.id %>/delete" style="margin-top:6px"><button class="danger small" aria-label="Remove slot <%= s.date %> <%= s.start %>">Remove</button></form><% } %></td></tr><% }) %></tbody></table><% } %>
 <form method="post" action="/slots" class="grid" style="margin-top:12px;padding-top:14px;border-top:1px dashed var(--line)" novalidate><input type="hidden" name="listingId" value="<%= l.id %>">
 <label>Date<input type="date" name="date"></label><label>Start<input type="time" name="start"></label><label>End<input type="time" name="end"></label>
-<label>Price <small>(optional)</small><input type="number" step="0.01" min="0" name="price" placeholder="<%= l.price %>"></label><button>Add slot</button></form>
+<label>Price <small>(optional)</small><input type="number" step="0.01" min="0" name="price" placeholder="<%= l.price %>"></label>
+<label>Status<select name="status"><option>Free</option><option>Blocked</option></select></label><button>Add slot</button></form>
 <details><summary>Edit or remove this listing</summary>
 <form method="post" action="/listings" class="stack" style="margin-top:10px" novalidate><input type="hidden" name="id" value="<%= l.id %>"><div class="grid">
 <label>Name<input name="title" value="<%= l.title %>"></label><label>Location<input name="location" value="<%= l.location %>"></label>

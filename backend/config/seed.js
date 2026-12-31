@@ -4,6 +4,7 @@ const { db, save, id } = require('../repositories/db');
 if (db.users.length) { console.log('Database already has data, nothing seeded.'); process.exit(0); }
 const mk = (role, name, username, email, phone) => { const u = { id: id(), role, name, username, email, phone, dob: '1999-05-12', passwordHash: bcrypt.hashSync('password1', 10), status: 'Active' }; db.users.push(u); return u; };
 const day = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+const sysOwner = mk('system_owner', 'Platform Owner', 'sysowner', 'system@footrival.test', '0161112223');
 const player = mk('player', 'Dini', 'dini', 'player@footrival.test', '0123456789');
 const owner = mk('owner', 'Ali Futsal Centre', 'alifutsal', 'owner@footrival.test', '0131112223');
 const ref = mk('referee', 'Hafiz Referee', 'hafizref', 'referee@footrival.test', '0142223334');
@@ -18,4 +19,4 @@ const c1 = L(cam, 'cameraman', 'Match video and highlights', 'Kuala Terengganu',
 [[2,'19:00','20:00'],[4,'20:00','21:00'],[7,'21:00','22:00',55]].forEach(a => S(f2, ...a));
 [[2,'20:00','21:00'],[3,'19:00','20:00'],[5,'20:00','21:00']].forEach(a => S(r1, ...a));
 [[2,'20:00','21:00',150],[5,'20:00','21:00']].forEach(a => S(c1, ...a));
-save(); console.log('Seeded 4 demo accounts (usernames dini, alifutsal, hafizref, aimanlens; password: password1), 4 listings and 13 slots.');
+save(); console.log('Seeded 5 demo accounts (usernames dini, alifutsal, hafizref, aimanlens, sysowner; password: password1), 4 listings and 13 slots.');

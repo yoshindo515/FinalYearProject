@@ -1,4 +1,4 @@
-// FR-SVC-01..03: provider listings and time slots.
+// FR-05 to FR-07: provider listings and time slots.
 const listings = require('../repositories/listingRepository');
 const slots = require('../repositories/slotRepository');
 const { PROVIDER_TYPE } = require('../config/constants');
@@ -11,7 +11,7 @@ function listingsWithSlots(ownerId) {
   return listings.byOwner(ownerId).map(l => ({ ...l, slots: slots.byListing(l.id).sort(sortSlots) }));
 }
 
-// FR-SVC-01 / FR-SVC-03: listing of the logged-in provider; price must be greater than zero.
+// Listing of the logged-in provider; price must be greater than zero.
 function saveListing(user, f, listingId) {
   const e = [], price = Number(f.price);
   if (!(f.title || '').trim()) e.push('Listing name is required.');
@@ -27,7 +27,8 @@ function saveListing(user, f, listingId) {
   return { listing: listings.create({ ownerId: user.id, type: PROVIDER_TYPE[user.role], status: 'Active', ...data }) };
 }
 
-const hasActiveBooking = () => false; // bookings of providers' listings are not in this prototype; kept for UC-02 step 5a.
+// A listing has an active booking when any of its slots is Booked.
+const hasActiveBooking = l => slots.byListing(l.id).some(s => s.status === 'Booked');
 
 function removeListing(user, listingId) {
   const l = listings.findOwned(listingId, user.id);
@@ -37,7 +38,7 @@ function removeListing(user, listingId) {
   return [];
 }
 
-// FR-SVC-02 / FR-SVC-03: slot with date, start, end; no overlap in the same listing; optional own price > 0.
+// Slot with date, start, end; no overlap in the same listing; optional own price > 0; Free or Blocked.
 function addSlot(user, f) {
   const l = listings.findOwned(Number(f.listingId), user.id);
   if (!l) return ['Listing not found.'];
@@ -52,7 +53,26 @@ function addSlot(user, f) {
   }
   if (!e.length && slots.overlaps(l.id, f.date, f.start, f.end)) e.push('This slot overlaps another slot.');
   if (e.length) return e;
-  slots.create({ listingId: l.id, date: f.date, start: f.start, end: f.end, price, status: 'Free' });
+  const status = f.status === 'Blocked' ? 'Blocked' : 'Free';
+  slots.create({ listingId: l.id, date: f.date, start: f.start, end: f.end, price, status });
+  return [];
+}
+
+// Update a slot (date, time, price, Free or Blocked). A Booked slot cannot be changed.
+function updateSlot(user, slotId, f) {
+  const s = slots.findById(slotId);
+  const l = s && listings.findOwned(s.listingId, user.id);
+  if (!l) return ['Slot not found.'];
+  if (s.status === 'Booked') return ['This slot is already booked and cannot be changed.'];
+  const e = [];
+  if (!isDate(f.date)) e.push('Date is invalid.');
+  if (!isTime(f.start) || !isTime(f.end)) e.push('Start and end time are required.');
+  else if (f.start >= f.end) e.push('End time must be after start time.');
+  const price = f.price === '' || f.price === undefined ? s.price : Number(f.price);
+  if (!(price > 0)) e.push('Price must be a number greater than zero.');
+  if (!e.length && slots.overlaps(l.id, f.date, f.start, f.end, s.id)) e.push('This slot overlaps another slot.');
+  if (e.length) return e;
+  slots.update(s, { date: f.date, start: f.start, end: f.end, price, status: f.status === 'Blocked' ? 'Blocked' : 'Free' });
   return [];
 }
 
@@ -60,8 +80,9 @@ function removeSlot(user, slotId) {
   const s = slots.findById(slotId);
   const l = s && listings.findOwned(s.listingId, user.id);
   if (!l) return ['Slot not found.'];
+  if (s.status === 'Booked') return ['This slot is already booked and cannot be removed.'];
   slots.remove(s);
   return [];
 }
 
-module.exports = { listingsWithSlots, saveListing, removeListing, addSlot, removeSlot };
+module.exports = { listingsWithSlots, saveListing, removeListing, addSlot, updateSlot, removeSlot };

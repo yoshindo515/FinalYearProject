@@ -1,7 +1,7 @@
 // FR-01 Register Account, FR-02 Log In, FR-04 Update Profile.
 const bcrypt = require('bcryptjs');
 const users = require('../repositories/userRepository');
-const { ROLES } = require('../config/constants');
+const { SELF_REGISTER } = require('../config/constants');
 const { today, isDate } = require('./validators');
 
 const STRONG = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
@@ -42,7 +42,7 @@ function register(body) {
     : (body.dob || '').trim();
   const method = body.method === 'email' ? 'email' : 'mobile';
 
-  if (!ROLES[role]) errors.push('Select a role.');
+  if (!SELF_REGISTER.includes(role)) errors.push('Select a role.');
   if (!isDate(dob) || dob > today()) errors.push('Please select a valid date of birth.');
   if (!gender) errors.push('Please select your gender.');
   const uErr = checkUsername(username, null);
